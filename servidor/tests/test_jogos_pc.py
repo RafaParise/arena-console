@@ -179,6 +179,57 @@ class ComoAbrir(unittest.TestCase):
                 jogos_pc.comando_para(self.exe, "", "linux")
         self.assertIn("Wine", str(erro.exception))
 
+    def test_proton_vem_antes_do_wine_no_linux(self):
+        """29/11/2026: no Linux, o Proton (com o DXVK: DirectX vira Vulkan) vem antes do Wine puro, que deixa jogo
+        DirectX lento em placa integrada. Ordem: umu-run, Proton da Steam, Wine do ARENA, Wine do sistema."""
+        steam = os.path.join(self.pasta, "Steam", "steamapps")
+        for nome in ("Proton 8.0", "Proton 9.0", "Proton - Experimental", "Proton Hotfix"):
+            os.makedirs(os.path.join(steam, "common", nome))
+            open(os.path.join(steam, "common", nome, "proton"), "w").close()
+        ge = os.path.join(self.pasta, "Steam", "compatibilitytools.d", "GE-Proton9-20")
+        os.makedirs(ge)
+        open(os.path.join(ge, "proton"), "w").close()
+        com_tudo = {"which": lambda n: "/usr/bin/" + n, "steam": [steam]}
+
+        with mock.patch.object(jogos_pc.plataforma_do_sistema, "WINDOWS", False), \
+                mock.patch.object(jogos_pc, "_pastas_da_steam", return_value=com_tudo["steam"]), \
+                mock.patch.object(jogos_pc, "wine_do_arena", return_value="/arena/emuladores/Wine/bin/wine"):
+            # 1. com o umu-run: ele, e o Proton do disco vai no PROTONPATH (sem baixar nada)
+            with mock.patch.object(jogos_pc.shutil, "which", side_effect=lambda n: "/usr/bin/umu-run" if n == "umu-run" else None):
+                camada = jogos_pc.wine()
+                self.assertEqual(camada, ["/usr/bin/umu-run"])
+                ambiente = jogos_pc.ambiente_da_camada(camada)
+            self.assertEqual(ambiente["PROTONPATH"], ge)                    # o GE-Proton é o preferido
+            self.assertEqual(ambiente["GAMEID"], "umu-default")
+            self.assertTrue(ambiente["WINEPREFIX"].endswith(os.path.join("dados", "proton", "pfx")))
+            # 2. sem o umu-run: o Proton da Steam, com as duas variáveis que o script dele exige
+            with mock.patch.object(jogos_pc.shutil, "which", return_value=None):
+                camada = jogos_pc.wine()
+                self.assertEqual(camada, [os.path.join(ge, "proton"), "run"])
+                ambiente = jogos_pc.ambiente_da_camada(camada)
+            self.assertEqual(ambiente["STEAM_COMPAT_CLIENT_INSTALL_PATH"], os.path.join(self.pasta, "Steam"))
+            self.assertTrue(ambiente["STEAM_COMPAT_DATA_PATH"].endswith(os.path.join("dados", "proton")))
+            # 3. sem Proton nenhum: o Wine do ARENA, com o C: dele em dados/wine
+            with mock.patch.object(jogos_pc, "_pastas_da_steam", return_value=[]), \
+                    mock.patch.object(jogos_pc.shutil, "which", return_value=None):
+                camada = jogos_pc.wine()
+                self.assertEqual(camada, ["/arena/emuladores/Wine/bin/wine"])
+                self.assertTrue(jogos_pc.ambiente_da_camada(camada)["WINEPREFIX"].endswith(os.path.join("dados", "wine")))
+        # a escolha do Proton da Steam: GE, Experimental, o de número maior; o Hotfix por último
+        caminhos = [os.path.join(steam, "common", n, "proton") for n in ("Proton Hotfix", "Proton 8.0", "Proton 9.0", "Proton - Experimental")]
+        self.assertEqual([os.path.basename(os.path.dirname(c)) for c in sorted(caminhos + [os.path.join(ge, "proton")], key=jogos_pc._ordem_do_proton)],
+                         ["GE-Proton9-20", "Proton - Experimental", "Proton 9.0", "Proton 8.0", "Proton Hotfix"])
+
+    def test_aviso_do_proton_e_do_wine(self):
+        with mock.patch.object(jogos_pc, "wine", return_value=["/usr/bin/umu-run"]):
+            comando, aviso = jogos_pc.comando_para(self.exe, "", "linux")
+        self.assertEqual(comando, ["/usr/bin/umu-run", self.exe])
+        self.assertIn("Proton", aviso)
+        with mock.patch.object(jogos_pc, "wine", return_value=["/usr/bin/wine"]):
+            _, aviso = jogos_pc.comando_para(self.exe, "", "linux")
+        self.assertIn("Proton", aviso)          # explica como ficar mais leve
+        self.assertIn("Wine", aviso)
+
     def test_linux_no_windows_pelo_wsl_ou_explica(self):
         with mock.patch.object(jogos_pc, "wsl", return_value="C:\\Windows\\wsl.exe"):
             comando, aviso = jogos_pc.comando_para("C:\\Jogos\\j", "", "windows", tipo="linux")

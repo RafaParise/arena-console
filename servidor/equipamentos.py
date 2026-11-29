@@ -326,9 +326,15 @@ def _item_do_wine(raiz):
     nome, icone = "Jogos de Windows no Linux", "🍷"
     para_que = "Só para quem tem jogo de computador feito para Windows. Não é preciso para jogar o resto."
     if camada:
-        de_onde = "o do ARENA" if camada[0].startswith(pasta_do_wine(raiz)) else (
-            "o Proton da Steam" if "proton" in camada[0].lower() else "o deste Linux")
-        return _item("wine", icone, nome, para_que, "pronto", "Pronto: o Wine é %s." % de_onde)
+        if os.path.basename(camada[0]).lower() == "umu-run":
+            texto = "Pronto: os jogos abrem pelo Proton (umu-run), que transforma o DirectX em Vulkan."
+        elif jogos_pc.nome_da_camada(camada) == "Proton":
+            texto = "Pronto: os jogos abrem pelo Proton da Steam, que transforma o DirectX em Vulkan."
+        else:
+            de_onde = "o do ARENA" if camada[0].startswith(pasta_do_wine(raiz)) else "o deste Linux"
+            texto = ("Pronto: o Wine é %s. Jogo com DirectX fica mais leve pelo Proton: instale a Steam (ou o umu-run) "
+                     "e o ARENA passa a usá-lo sozinho." % de_onde)
+        return _item("wine", icone, nome, para_que, "pronto", texto)
     return _item("wine", icone, nome, para_que, "opcional",
                  "O ARENA baixa o Wine portátil (uns 100 MB) e guarda em emuladores/Wine, sem pedir permissão.",
                  {"tipo": "baixar", "rotulo": "Baixar o Wine"})

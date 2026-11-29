@@ -1363,10 +1363,19 @@ compatibilidade, e ele mesmo a prepara pelo botão **🧰 Equipamentos** (13/11/
 | Feito para Windows | abre direto | pelo **Wine** | não roda |
 | Feito para Linux | pelo **WSL**, com o **Linux do ARENA** | abre direto | não roda |
 
-- **No Linux, Equipamentos → Jogos de Windows no Linux → Baixar o Wine.** O ARENA baixa o Wine portátil (as
-  compilações abertas do projeto Kron4ek, no GitHub; uns 100 MB), confere a marca SHA-256 e abre em
-  `emuladores/Wine`, **sem pedir permissão**. O "C:" do Wine fica em `dados/wine`, dentro do ARENA. Se o Linux já tiver
-  o Wine ou o Proton da Steam, o ARENA usa o dele.
+- **No Linux, o ARENA escolhe sozinho a camada mais leve**, nesta ordem:
+  1. **o Proton pelo `umu-run`** (já vem no Bazzite; também chega com o Lutris e o Heroic): o Proton da Valve fora da
+     Steam, com o **DXVK** e o **VKD3D**, que transformam o DirectX em Vulkan. Em placa integrada isso é a diferença
+     entre o jogo travar e rodar liso. Se a Steam já tiver um Proton no disco, o `umu-run` usa esse e não baixa nada;
+  2. **o Proton da Steam** direto (o mesmo DXVK), se a Steam estiver instalada e o `umu-run` não;
+  3. **o Wine portátil do ARENA** (Equipamentos → Jogos de Windows no Linux → **Baixar o Wine**: as compilações
+     abertas do projeto Kron4ek, no GitHub, uns 100 MB, com a marca SHA-256 conferida, em `emuladores/Wine`, **sem
+     pedir permissão**);
+  4. **o Wine do próprio Linux**.
+
+  O Wine (3 e 4) não traz o DXVK: jogo antigo vai bem, mas jogo com DirectX 9 a 12 fica mais pesado; o aviso ao abrir
+  explica como passar para o Proton. O "C:" fica dentro do ARENA, portátil: `dados/proton` para o Proton e
+  `dados/wine` para o Wine (versões diferentes não dividem o mesmo "C:").
 - **No Windows, Equipamentos → Jogos de Linux no Windows**, em dois toques:
   1. **Instalar (pede permissão de administrador).** Ligar o WSL, da Microsoft, é a **única** coisa do ARENA que pede
      administrador. O botão avisa antes; aceitando, o próprio Windows pede a permissão e liga o WSL numa janela à parte

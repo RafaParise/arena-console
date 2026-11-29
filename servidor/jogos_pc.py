@@ -363,20 +363,80 @@ def wine_do_arena():
     return caminho if os.path.isfile(caminho) and os.access(caminho, os.X_OK) else None
 
 
+def _ordem_do_proton(caminho):
+    """Para escolher o Proton: o GE-Proton (feito para jogo) primeiro, depois o Experimental, depois o de
+    numero maior ("Proton 9.0" antes de "Proton 8.0"). Quanto menor a tupla, melhor."""
+    pasta = os.path.basename(os.path.dirname(caminho)).lower()
+    numeros = tuple(int(n) for n in re.findall(r"\d+", pasta))
+    if pasta.startswith("ge-proton"):
+        return (0, tuple(-n for n in numeros))
+    if "experimental" in pasta:
+        return (1, ())
+    if numeros:
+        return (2, tuple(-n for n in numeros))
+    return (3, ())       # Hotfix e outros: so se nao houver nenhum dos de cima
+
+
+def proton_da_steam():
+    """O script 'proton' mais indicado que a Steam instalou (ou o GE-Proton de compatibilitytools.d), ou None."""
+    achados = []
+    for steamapps in _pastas_da_steam():
+        achados += glob.glob(os.path.join(steamapps, "common", "Proton*", "proton"))
+        achados += glob.glob(os.path.join(os.path.dirname(steamapps), "compatibilitytools.d", "*", "proton"))
+    achados = [p for p in achados if os.path.isfile(p)]
+    return sorted(achados, key=_ordem_do_proton)[0] if achados else None
+
+
 def wine():
-    """O Wine do ARENA, o do Linux, ou o Proton da Steam (o 'proton' do script), ou None."""
+    """A camada que abre jogo do Windows neste Linux, da melhor para a pior, ou None:
+    1. o Proton pelo umu-run (Bazzite, Lutris, Heroic): Proton fora da Steam, com o DXVK e o VKD3D (DirectX vira
+       Vulkan, o que deixa jogo DirectX muito mais leve em placa integrada) e o ambiente de execucao da Steam;
+    2. o Proton da Steam direto (o 'proton run' do script; o ambiente vem de ambiente_da_camada);
+    3. o Wine portatil do ARENA; 4. o Wine do sistema. Os dois ultimos nao trazem o DXVK."""
     if plataforma_do_sistema.WINDOWS:
         return None
+    umu = shutil.which("umu-run")
+    if umu:
+        return [umu]
+    proton = proton_da_steam()
+    if proton:
+        return [proton, "run"]
     if wine_do_arena():
         return [wine_do_arena()]
     for nome in ("wine", "wine64", "wine-stable"):
         caminho = shutil.which(nome)
         if caminho:
             return [caminho]
-    for steamapps in _pastas_da_steam():
-        for proton in sorted(glob.glob(os.path.join(steamapps, "common", "Proton*", "proton")), reverse=True):
-            return [proton, "run"]
     return None
+
+
+def nome_da_camada(camada):
+    """'Proton' ou 'Wine', para os avisos e a tela de Equipamentos."""
+    programa = os.path.basename(camada[0]).lower() if camada else ""
+    return "Proton" if programa in ("umu-run", "proton") else "Wine"
+
+
+def ambiente_da_camada(camada):
+    """As variaveis de ambiente que a camada precisa. O "C:" de cada uma fica em dados/, dentro do ARENA (portatil):
+    dados/proton para o Proton e dados/wine para o Wine do ARENA (versoes diferentes nao dividem o mesmo C:)."""
+    if not camada:
+        return {}
+    programa = os.path.basename(camada[0]).lower()
+    dados_proton = os.path.join(RAIZ_DO_ARENA, "dados", "proton")
+    if programa == "umu-run":
+        ambiente = {"WINEPREFIX": os.path.join(dados_proton, "pfx"), "GAMEID": "umu-default"}
+        proton = proton_da_steam()
+        if proton:   # com o Proton que ja esta no disco, o umu-run nao precisa baixar o dele (funciona sem internet)
+            ambiente["PROTONPATH"] = os.path.dirname(proton)
+        return ambiente
+    if programa == "proton":
+        # O script do Proton exige as duas: onde fica o C: e onde fica a Steam (a pasta acima de steamapps).
+        steamapps = os.path.dirname(os.path.dirname(os.path.dirname(camada[0])))
+        raiz_steam = os.path.dirname(steamapps) if os.path.basename(steamapps) == "steamapps" else steamapps
+        return {"STEAM_COMPAT_DATA_PATH": dados_proton, "STEAM_COMPAT_CLIENT_INSTALL_PATH": raiz_steam}
+    if wine_do_arena() and camada[0] == wine_do_arena():
+        return {"WINEPREFIX": os.path.join(RAIZ_DO_ARENA, "dados", "wine"), "WINEDEBUG": "-all"}
+    return {}
 
 
 def wsl():
@@ -427,7 +487,10 @@ def comando_para(caminho, argumentos="", sistema_atual=None, tipo=None):
             return [caminho] + extras, ""
         camada = wine()
         if camada:
-            return camada + [caminho] + extras, "Jogo do Windows aberto pelo %s." % ("Proton" if "proton" in camada[0].lower() else "Wine")
+            if nome_da_camada(camada) == "Proton":
+                return camada + [caminho] + extras, "Jogo do Windows aberto pelo Proton (o DirectX vira Vulkan)."
+            return camada + [caminho] + extras, ("Jogo do Windows aberto pelo Wine. Jogo com DirectX pode ficar lento: "
+                                                 "com a Steam instalada (ou o umu-run), o ARENA usa o Proton, mais leve.")
         raise NaoDaParaAbrir("Este é um jogo do Windows, e este Linux não tem o Wine. Abra Equipamentos e toque em "
                              "Baixar o Wine (sem pedir permissão).")
     if tipo in ("linux", "script"):
@@ -452,9 +515,11 @@ def externo_para(jogo, caminho):
     programa (ou a camada: Wine, WSL, o atalho da loja) e os argumentos. Devolve (externo, aviso)."""
     comando, aviso = comando_para(caminho, jogo.get("argumentos_do_jogo", ""))
     pasta = jogo.get("pasta_do_jogo") or (os.path.dirname(caminho) if os.path.isabs(caminho) else "")
-    # O Wine do ARENA guarda o "C:" dele (o prefixo) em dados/wine, dentro do ARENA (portatil).
-    ambiente = {"WINEPREFIX": os.path.join(RAIZ_DO_ARENA, "dados", "wine"), "WINEDEBUG": "-all"} \
-        if wine_do_arena() and comando[0] == wine_do_arena() else {}
+    # O "C:" (prefixo) do Wine ou do Proton fica em dados/, dentro do ARENA (portatil): ver ambiente_da_camada.
+    ambiente = ambiente_da_camada(comando)   # {} para programa nativo, loja ou WSL
+    for chave in ("STEAM_COMPAT_DATA_PATH",):
+        if ambiente.get(chave):
+            os.makedirs(ambiente[chave], exist_ok=True)   # o script do Proton quer a pasta existindo
     # "loja": quem abre o jogo e' a loja (Steam, GOG, Epic), nao o ARENA: o Mais quadros nao acharia a janela dele.
     return ({"caminho": comando[0], "dados": {"nome": "PC", "argumentos": comando[1:], "ambiente": ambiente,
                                              "loja": jogo.get("origem") == ORIGEM_INSTALADOS,

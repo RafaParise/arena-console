@@ -36,7 +36,8 @@ O que aparece:
 - **Jogos de Linux no Windows** (WSL e o Linux do ARENA): opcional. O primeiro botão, **Instalar**, é a única
   coisa do ARENA que pede **permissão de administrador** (🔑 escrito na linha e perguntado antes); o segundo,
   **Preparar o Linux do ARENA**, não pede.
-- **Jogos de Windows no Linux** (Wine), no ARENA do Linux: opcional; o ARENA baixa o Wine portátil, sem permissão.
+- **Jogos de Windows no Linux** (Proton ou Wine), no ARENA do Linux: opcional. Com o `umu-run` (Bazzite) ou a Steam,
+  o ARENA usa o Proton, que transforma o DirectX em Vulkan; sem eles, baixa o Wine portátil, sem permissão.
 - **Jogos de Android no Linux** (Waydroid), no ARENA do Linux: opcional. **Instalar** pede a senha de
   administrador (avisado antes; o Linux mostra a janela da senha) e baixa o Android oficial do Waydroid, uns
   800 MB. Depois, os jogos de Android instalados nele aparecem no console **Jogos de Android** e abrem numa
