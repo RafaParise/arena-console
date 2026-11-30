@@ -19,6 +19,8 @@ if PASTA_TESTES not in sys.path:
     sys.path.insert(0, PASTA_TESTES)
 import limpeza  # noqa: E402
 
+SO_WINDOWS = unittest.skipUnless(os.name == "nt", "cenário do Windows (caminhos C:\\ e .exe): roda só no Windows")
+
 
 def pe(caminho, tamanho=200):
     """Um programa do Windows de mentira: MZ, o ponteiro no byte 60 e a marca PE."""
@@ -230,6 +232,7 @@ class ComoAbrir(unittest.TestCase):
         self.assertIn("Proton", aviso)          # explica como ficar mais leve
         self.assertIn("Wine", aviso)
 
+    @SO_WINDOWS
     def test_linux_no_windows_pelo_wsl_ou_explica(self):
         with mock.patch.object(jogos_pc, "wsl", return_value="C:\\Windows\\wsl.exe"):
             comando, aviso = jogos_pc.comando_para("C:\\Jogos\\j", "", "windows", tipo="linux")
@@ -272,6 +275,7 @@ class ComoAbrir(unittest.TestCase):
             jogos_pc.comando_para(dos, "", "windows")
         self.assertIn("MS-DOS", str(erro.exception))
 
+    @SO_WINDOWS
     def test_caminho_no_wsl(self):
         self.assertEqual(jogos_pc.caminho_no_wsl("C:\\Jogos\\Meu Jogo\\j"), "/mnt/c/Jogos/Meu Jogo/j")
 

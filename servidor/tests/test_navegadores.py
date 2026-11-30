@@ -84,7 +84,11 @@ class Escolha(unittest.TestCase):
         self.assertEqual(navegadores.escolher("brave", [EDGE, FIREFOX], padrao="firefox")["codigo"], "firefox")
 
     def test_padrao_desconhecido_vale_o_primeiro_da_lista(self):
-        self.assertEqual(navegadores.escolher("automatico", [EDGE, FIREFOX], padrao=None)["codigo"], "edge")
+        # padrao=None pergunta ao computador: aqui o computador "nao sabe" (num Linux com o Firefox como
+        # padrao, o teste dava firefox sem mentir).
+        from unittest import mock
+        with mock.patch.object(navegadores, "padrao_do_computador", return_value=None):
+            self.assertEqual(navegadores.escolher("automatico", [EDGE, FIREFOX], padrao=None)["codigo"], "edge")
 
     def test_nenhum_navegador(self):
         self.assertIsNone(navegadores.escolher("automatico", [], padrao=None))

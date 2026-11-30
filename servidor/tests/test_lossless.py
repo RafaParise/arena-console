@@ -23,6 +23,8 @@ if PASTA_TESTES not in sys.path:
     sys.path.insert(0, PASTA_TESTES)
 import limpeza  # noqa: E402
 
+SO_WINDOWS = unittest.skipUnless(os.name == "nt", "cenário do Windows (caminhos C:\\ e .exe): roda só no Windows")
+
 # Como o Lossless Scaling 3.2.2 grava (sem BOM, CRLF), com o perfil do dono.
 EXEMPLO = "\r\n".join([
     '<?xml version="1.0" encoding="utf-8"?>',
@@ -264,6 +266,7 @@ class MaisQuadrosUnificado(unittest.TestCase):
         self.assertEqual(pronto["tipo"], "lossless")
         self.assertEqual(lossless.gravar_perfil.call_args[0][0]["LSFG3Target"], "144")
 
+    @SO_WINDOWS
     def test_amd_ou_intel_com_os_dois_vai_pelo_lossless(self):
         pronto = self.preparar()
         self.assertEqual(pronto["tipo"], "lossless")

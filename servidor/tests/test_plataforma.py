@@ -22,6 +22,8 @@ import plataforma  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(PASTA_SERVIDOR), "testes"))
 import limpeza  # noqa: E402
 
+SO_WINDOWS = unittest.skipUnless(os.name == "nt", "cenário do Windows (caminhos C:\\ e .exe): roda só no Windows")
+
 
 def no_windows(sim):
     return mock.patch.object(plataforma, "WINDOWS", sim)
@@ -428,6 +430,7 @@ class EmuladorSemDllDeFora(unittest.TestCase):
         with mock.patch.object(self.processos, "_no_windows", return_value=False):
             self.assertEqual(self.processos.ambiente_do_emulador(ambiente, self.arena)["Path"], self.testdisk)
 
+    @SO_WINDOWS
     def test_abrir_programa_no_windows_manda_o_path_limpo(self):
         with no_windows(True), mock.patch.object(plataforma, "ANDROID", False), \
                 mock.patch.object(self.processos, "sem_caixa_de_dll_errada") as sem_caixa, \

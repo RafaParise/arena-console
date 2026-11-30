@@ -21,6 +21,8 @@ if PASTA_TESTES not in sys.path:
     sys.path.insert(0, PASTA_TESTES)
 import limpeza  # noqa: E402
 
+SO_WINDOWS = unittest.skipUnless(os.name == "nt", "cenário do Windows (caminhos C:\\ e .exe): roda só no Windows")
+
 CATALOGO = {
     "por_titulo": {"n64|legendofzeldamajorasmask": ["zelda64recomp"], "xbox360|sonicunleashed": ["unleashedrecomp"]},
     "recomps": {
@@ -174,6 +176,7 @@ class Instalar(unittest.TestCase):
         return {"tag": "v1.2.2", "arquivos": [{"nome": nome, "url": "https://github.com/x/y/releases/download/v1.2.2/" + nome,
                                                "tamanho": 10, "sha256": marca}]}
 
+    @SO_WINDOWS
     def test_baixa_confere_descompacta_e_desembrulha(self):
         origem = os.path.join(self.pasta, "origem.zip")
         zip_de_teste(origem)
@@ -228,6 +231,7 @@ class Instalar(unittest.TestCase):
                 mock.patch.object(recomps.baixar, "rodar", side_effect=baixar_falso):
             return recomps.instalar("zelda64recomp", "windows", "x64"), recomps._sha256(origem)
 
+    @SO_WINDOWS
     def test_marca_do_catalogo_manda(self):
         """Revisao de seguranca de 12/11/2026: a marca guardada no catalogo (outra fonte) confere o download."""
         origem = os.path.join(self.pasta, "o.zip")
@@ -244,6 +248,7 @@ class Instalar(unittest.TestCase):
             self._instalar_com(recomps._sha256(origem))     # o GitHub "concorda" com o arquivo, o catalogo nao
         self.assertFalse(os.path.isdir(recomps.pasta_do("zelda64recomp")))
 
+    @SO_WINDOWS
     def test_marca_de_outro_arquivo_so_com_a_do_github(self):
         """A marca do catalogo e' de outra versao (outro nome): instala so se o GitHub publica a marca desta; sem
         nenhuma das duas, recusa (revisao de seguranca de 12/11/2026)."""
@@ -257,6 +262,7 @@ class Instalar(unittest.TestCase):
         self._instalar_com(recomps._sha256(origem))
         self.assertFalse(recomps.ler_marca(recomps.pasta_do("zelda64recomp"))["conferido_pelo_catalogo"])
 
+    @SO_WINDOWS
     def test_o_arquivo_marcado_no_catalogo_vem_primeiro(self):
         """Na release ha dois arquivos que servem; o marcado no catalogo e' o baixado."""
         origem = os.path.join(self.pasta, "o.zip")
@@ -289,6 +295,7 @@ class Instalar(unittest.TestCase):
             with self.assertRaises(recomps.NaoDaParaInstalar):
                 recomps.instalar("zelda64recomp", None, "x64")
 
+    @SO_WINDOWS
     def test_versao_nova_por_cima_guarda_o_que_o_jogo_gravou(self):
         origem = os.path.join(self.pasta, "origem.zip")
         zip_de_teste(origem)
