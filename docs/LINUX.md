@@ -30,6 +30,9 @@ preta" do Linux: fechar a janela fecha o ARENA; **Ctrl+C** também.
   deste computador (abre o ARENA desta pasta).
 - **Verificar e diagnosticar:** `sh VERIFICAR.sh` (o `VERIFICAR.bat`) e
   `sh PARTIDA.sh` (o `PARTIDA.bat`).
+- **Sincronizar com o GitHub (quem desenvolve):** `sh SINCRONIZAR.sh`
+  (o `SINCRONIZAR.bat`; `estado`, `puxar` ou `enviar`). O login é o do
+  `gh auth login` seguido de `gh auth setup-git`.
 
 Nada pede senha de administrador, nada é instalado no Linux. O que o ARENA
 grava fora da pasta dele é só a **pasta de cache da conta**
