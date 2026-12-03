@@ -43,6 +43,7 @@ professor da rede estadual de SP.
 | Sem administrador | Nada de driver, serviço, regra de firewall ou gravação no registro. **Exceções** (pedido do Rafael, 13/11/2026): os botões opcionais **Equipamentos → Instalar o WSL** (Windows) e **Instalar o Waydroid** (Linux), que avisam antes e deixam o próprio sistema pedir a permissão (UAC, pkexec) |
 | Pen drive | Caminho sempre relativo. Caminho absoluto vazando é bug de portabilidade |
 | Offline | Internet é bônus, e sem ela tudo degrada com uma mensagem clara |
+| Um ARENA só (03/12/2026) | Decisão do Rafael: existe só este projeto. Não criar nem copiar variantes (`ARENA-alunos`, `ARENA-unificado`, "Criador De Apps Pedagógicos", cópia em cartão, pen drive ou OneDrive); a versão dos alunos só monta com `ARENA_VERSAO_ALUNOS=sim`, a pedido dele no dia. No celular, os jogos ficam numa pasta só: `ARENA-jogos` no cartão |
 | Máquina-alvo | Celeron N5100 (4 threads, **sem AVX**), 7,7 GB e Intel UHD integrada (`docs\MAQUINA-ALVO.md`). O desempenho se julga nela, não no Ryzen do Rafael |
 
 ## Python

@@ -17,6 +17,10 @@ O essencial, que nunca muda:
 - Nunca apagar jogos, saves, BIOS, núcleos, memory cards nem a pasta `dados\`.
 - Gravação de vídeo e transmissão ao vivo ficam desligadas de propósito
   (alunos menores de idade): não reativar.
+- **Só existe este ARENA** (decisão do Rafael, 03/12/2026): não criar nem copiar variantes do projeto
+  (`ARENA-alunos`, `ARENA-unificado`, "Criador De Apps Pedagógicos", cópias em cartão, pen drive ou OneDrive).
+  A versão dos alunos só monta com `ARENA_VERSAO_ALUNOS=sim`, a pedido dele no dia. Jogos no celular: uma pasta só,
+  `ARENA-jogos` no cartão.
 - Antes de cada commit: `servidor\python\python.exe servidor\tests\run.py`
   (a bateria). Mudou a área de um teste de `testes\`? Rode o dele também.
 

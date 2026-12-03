@@ -1134,4 +1134,11 @@ def principal():
 
 
 if __name__ == "__main__":
+    # 03/12/2026, decisao do Rafael: "deixe apenas o arena que eu desenvolvo e mais nada [...] eu excluo e ele volta a
+    # fazer". A versao dos alunos (ARENA-alunos) era uma VARIANTE ao lado do projeto e voltava a cada montagem. Agora so
+    # monta com ARENA_VERSAO_ALUNOS=sim (pedido explicito dele no dia); sem isso, recusa e nao cria nada.
+    if os.environ.get("ARENA_VERSAO_ALUNOS") != "sim":
+        print("Versao dos alunos DESLIGADA (decisao do Rafael, 03/12/2026): existe so o ARENA principal.\n"
+              "Nada foi criado. Para montar mesmo assim, com o pedido dele: ARENA_VERSAO_ALUNOS=sim")
+        sys.exit(2)
     sys.exit(principal())

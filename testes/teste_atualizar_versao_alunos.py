@@ -159,7 +159,9 @@ def main():
         else:
             saida = subprocess.run([sys.executable, os.path.join(RAIZ, "ferramentas", "montar_versao_alunos.py"),
                                     "--atualizar", "--destino", destino], capture_output=True, text=True,
-                                   encoding="utf-8", errors="replace", timeout=300)
+                                   encoding="utf-8", errors="replace", timeout=300,
+                                   # 03/12/2026: a versao dos alunos so monta com o pedido explicito do Rafael
+                                   env=dict(os.environ, ARENA_VERSAO_ALUNOS="sim"))
             texto = saida.stdout + saida.stderr
             confere("o comando termina sem problema", saida.returncode == 0, texto[-600:])
             confere("e o servidor da versao atualizada abriu com a versao certa",
