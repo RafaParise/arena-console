@@ -567,7 +567,7 @@ as proteções de privacidade mais recentes", com o link pequeno **"Instalar ass
   jogo e o país. Para a chave voltar, o ARENA teria de anunciar a sala nessa lista pública (dá para usar um apelido
   sorteado e senha na sala, para ninguém de fora entrar). Como expõe o que o aluno joga numa lista pública, **a
   decisão é sua**: anunciar (com apelido sorteado e senha) ou deixar a chave fora, como está.
-  **Decidido e feito em 10/11/2026 (tarde):** o Rafael pediu para montar, unido à infraestrutura do parise-sync, que
+  **Decidido e feito em 10/11/2026 (tarde):** o Rafael pediu para montar, unido à infraestrutura do univo-sync, que
   fica sempre ligada. Em vez da lista pública (que mostraria o apelido do aluno menor de idade), foi feito um **repasse
   próprio** (`servidor\repasse_proprio.py`): fala o mesmo protocolo do repasse do RetroArch (conferido no
   `netplay_frontend.c`) e, na mesma porta 55440, dá um código de 6 números por sala. Sem lista, sem nome, nada em disco.
@@ -785,7 +785,7 @@ Falta, nesta ordem:
   antes da correção: **remontar antes de publicar**. Para retomar sem perder o que passou:
   `servidor\python\python.exe ferramentas\rodada_final.py --saida=docs\rodada_final_2026.11.10.json --continuar`
   (com o PC folgado: fechar navegador e programas pesados). O repasse do A12 também pode ser atualizado
-  (`python scripts\repasse_a12.py instalar`, no parise-sync) para levar as mensagens com acento.
+  (`python scripts\repasse_a12.py instalar`, no univo-sync) para levar as mensagens com acento.
 - **11/11, rodada final da 2026.11.10** (`docs\rodada_final_2026.11.10.json`, janela própria): 117 de 126 de primeira.
   Repetidos (`..._repeticao.json`): passaram o textos sem acento (corrigido), o Chromebook (demora), a matriz de
   consoles (o PocketStation passou) e o multitap (a referência passou a aceitar o `autosave_interval`, de propósito).
@@ -903,11 +903,11 @@ Falta, nesta ordem:
 - **Pedido do Rafael (noite): "implemente o omniroute e todas as ferramentas de IA... parece que o Fable não está
   usando tudo como o Opus estava".** Feito: os plugins desligados em `.claude\settings.local.json` deste projeto foram
   religados (valem na próxima sessão), e o trabalho passa a usar a skill `delegar` (combos) e o `bracal` para coleta.
-- **parise-sync (a bancada do FortiGate 60D):** já está unificado: está no `REGISTRO` do parise-core
-  (`projetos.py`, id `parise-sync`) e o repasse do ARENA pelo A12 na DMZ já foi aplicado em 10/11. Hoje o Rafael ligou
+- **univo-sync (a bancada do FortiGate 60D):** já está unificado: está no `REGISTRO` do Univo
+  (`projetos.py`, id `univo-sync`) e o repasse do ARENA pelo A12 na DMZ já foi aplicado em 10/11. Hoje o Rafael ligou
   a porta 1 ao PC (a placa de 2,5G pegou 10.0.20.100 por DHCP; o aparelho responde em 10.0.20.1:443) e a porta **USB
   MGMT (mini-USB)** por cabo de dados: o Windows mostrou "Dispositivo USB desconhecido (falha na redefinição de
-  porta)". É o esperado: a `docs\equipamento-fortigate-60d.md` do parise-sync já diz que essa porta só fala com o
+  porta)". É o esperado: a `docs\equipamento-fortigate-60d.md` do univo-sync já diz que essa porta só fala com o
   FortiExplorer; o console de verdade é o **RJ-45 da frente**, com cabo console USB↔RJ-45. A COM5 que apareceu é o
   celular Samsung (VID 04E8), não o FortiGate. O que falta lá continua físico (WAN1, hub do A12 na DMZ, switch na
   porta 2).
@@ -940,7 +940,7 @@ Falta, nesta ordem:
 - Conferido antes: rodada final 128 de 130 (as duas falhas repetidas: partida PC+celular passou; orçamento 1b em
   2,56 s com o aquecimento do MFG, documentado como limite de ambiente), Linux 664 s, APK de produção auditado no A12.
 - **Fica para depois:** o orçamento 1b abaixo de 2,3 s (medir onde vão os 2,5 s: catálogo, hardware.py, navegador);
-  o sentinela do A12 no Termux e os itens físicos da bancada (parise-sync); o cartão único dos acessórios; NIS/SGSR e
+  o sentinela do A12 no Termux e os itens físicos da bancada (univo-sync); o cartão único dos acessórios; NIS/SGSR e
   a nitidez ajustável (plano da revisão); a conta ProfessorRafaParise (decisão do Rafael, ver 11/11).
 - A montagem da versão dos alunos ficou em `%LOCALAPPDATA%\ARENA-montagem\ARENA-alunos` (1,1 GB; pode apagar) e os
   pacotes em `%LOCALAPPDATA%\ARENA-release-2026.11.11`. O Black (BR).iso e o Super Bomberman 4 continuam no A12.
@@ -1275,5 +1275,5 @@ Feito (detalhe em `docs/MIGRACAO-RUST.md` e no mapa `docs/arena-blueprints/LEIA.
    o botão "Só os que abrem aqui" e que a lista se redesenha sozinha quando a busca de capas termina.
 2. No A12, a chave **Liberar a rede** está ligada (o registro diz "Rede: LIBERADA"): o Rafael confere se é de propósito.
 3. Na raiz há 5 geradores novos do "BancadaSync" (`0*_*BancadaSync*.ps1` e afins, 14/11 14h49), sem commit: não rodar
-   aqui (o 01 reescreve o `CLAUDE.md`); o lugar deles parece ser o parise-sync.
+   aqui (o 01 reescreve o `CLAUDE.md`); o lugar deles parece ser o univo-sync.
 4. Entalhe da câmera (ideia do `styles.xml`): só com teste no aparelho; o WebView pode não informar a área segura.

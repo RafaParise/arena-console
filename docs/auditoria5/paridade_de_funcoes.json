@@ -1,6 +1,6 @@
 {
- "rotas_da_tela": 94,
- "rotas_do_servidor": 106,
+ "rotas_da_tela": 110,
+ "rotas_do_servidor": 120,
  "a_tela_chama_e_o_servidor_nao_tem": [],
  "a_tela_chama_e_o_navegador_nao_atende": [
   "/api/acervo/instalar",
@@ -14,6 +14,7 @@
   "/api/android/pasta",
   "/api/android/pastas",
   "/api/android/permissao",
+  "/api/android/tela-inicial",
   "/api/armazenamento",
   "/api/armazenamento/criar-pasta",
   "/api/armazenamento/listar",
@@ -48,8 +49,15 @@
   "/api/controle-remoto/ligar",
   "/api/controle-remoto/usb",
   "/api/desempenho/zerar",
+  "/api/equipamentos/admin",
+  "/api/equipamentos/equipar",
+  "/api/equipamentos/loja",
   "/api/exportar",
   "/api/importar",
+  "/api/internet/abrir-portas",
+  "/api/internet/comparar",
+  "/api/internet/conferir",
+  "/api/internet/pagina-do-roteador",
   "/api/jogo/arrumar",
   "/api/jogo/console",
   "/api/jogo/mover",
@@ -67,26 +75,33 @@
   "/api/pastas/criar",
   "/api/perfil-controle",
   "/api/perfil/novo",
+  "/api/recomp/instalar",
+  "/api/recomp/progresso",
+  "/api/recomp/usar",
   "/api/reparar-runtime",
   "/api/repasse/testar",
+  "/api/repetidos",
+  "/api/repetidos/apagar",
+  "/api/repetidos/lixeira",
+  "/api/repetidos/procurar",
   "/api/sincronizar",
   "/api/toque"
  ],
  "elementos_so_windows_na_tela": [
   "button btnAmigos",
   "button btnAcervo",
-  "button btnSincronizar",
   "div faixaTeclas",
   "button btnComoColocar",
   "button btnBaixados",
   "button btnCriarPastas",
+  "button btnOrganizar",
   "button btnBuscarCapas",
   "div (sem id)",
   "button btnMultiplayerSelecionado",
   "button btnEscolherConsole",
   "button btnAtualizarCapa",
   "label lblEnviarCapa",
-  "button rede",
+  "div (sem id)",
   "div (sem id)",
   "button avancado",
   "button controles",
@@ -95,6 +110,8 @@
   "div listaPerfis",
   "div (sem id)",
   "p explicaEscalaTela",
+  "div (sem id)",
+  "p explicaNitidez",
   "div (sem id)",
   "div (sem id)",
   "div (sem id)",
@@ -159,6 +176,20 @@
    "arquivo": "servidor/driver_video.py",
    "chamadas": [
     "winreg"
+   ],
+   "tem_guarda_de_sistema": true
+  },
+  {
+   "arquivo": "servidor/equipamentos.py",
+   "chamadas": [
+    "ctypes.windll"
+   ],
+   "tem_guarda_de_sistema": true
+  },
+  {
+   "arquivo": "servidor/exportar.py",
+   "chamadas": [
+    "ctypes.windll"
    ],
    "tem_guarda_de_sistema": true
   },
@@ -228,6 +259,13 @@
    "arquivo": "servidor/recomps.py",
    "chamadas": [
     "CREATE_NO_WINDOW"
+   ],
+   "tem_guarda_de_sistema": true
+  },
+  {
+   "arquivo": "servidor/repetidos.py",
+   "chamadas": [
+    "ctypes.windll"
    ],
    "tem_guarda_de_sistema": true
   }
