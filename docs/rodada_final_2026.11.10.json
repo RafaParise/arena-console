@@ -96,7 +96,7 @@
       "Match Day II                                  abre      junto: conectou     [ERROR] [Disc] Failed to set initial disc index. Expected #1 \"\", Detected #1 \"\".",
       "Factory 2023                                  abre      junto: pulado       ",
       "",
-      "Fotos: C:\\Users\\passo\\AppData\\Local\\Temp\\arena_abrir_todos__uct6kl7\\fotos",
+      "Fotos: C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_abrir_todos__uct6kl7\\fotos",
       "Resultado: C:\\Projetos\\arena-console\\docs\\abrir_todos_bruto.json",
       "[protege_cfg] arquivos de verdade devolvidos como estavam antes do teste: retroarch\\system\\dc\\dc_nvmem.bin, retroarch\\system\\dc\\vulkan_pipeline.cache"
     ],
@@ -294,7 +294,7 @@
       "  [OK] a configuracao mudada por quem usa continua a de quem usa",
       "  [OK] a abertura depois da atualizacao nao troca nenhuma configuracao",
       "",
-      "Atualizar por cima: 5 de 5 certos. Resultado: C:\\Users\\passo\\AppData\\Local\\Temp\\teste_atualizar_por_cima.json"
+      "Atualizar por cima: 5 de 5 certos. Resultado: C:\\Users\\<usuario>\\AppData\\Local\\Temp\\teste_atualizar_por_cima.json"
     ],
     "dados_reais_mexidos": [],
     "pastas_esquecidas_no_temp": 0,
@@ -681,7 +681,7 @@
       "   pasta comum       imagem: sim (1440x1080, 13016 cores, a mais comum em 71%, (255, 0, 0))",
       "   pasta com acento  imagem: sim (1440x1080, 13016 cores, a mais comum em 71%, (255, 0, 0))",
       "",
-      "Fotos: C:\\Users\\passo\\AppData\\Local\\Temp\\arena_livres_fotos_gcq7uotc",
+      "Fotos: C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_livres_fotos_gcq7uotc",
       "",
       "Tudo certo.",
       "[protege_cfg] arquivos de verdade devolvidos como estavam antes do teste: nenhum mudou"
@@ -1071,9 +1071,9 @@
     "codigo_saida": 0,
     "segundos": 169.3,
     "ultimas_linhas": [
-      "       registro: [INFO] [Environ] GET_SYSTEM_DIRECTORY: \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_copia_Pedagógicos_7lr5gbhz\\ARENA\\retroarch\\system\\OpenBIOS\".",
-      "       registro: [INFO] [Environ] GET_SYSTEM_DIRECTORY: \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_copia_Pedagógicos_7lr5gbhz\\ARENA\\retroarch\\system\\OpenBIOS\".",
-      "  ok   so-a-livre: o nucleo recebeu a pasta da OpenBIOS (C:\\Users\\passo\\AppData\\Local\\Temp\\arena_copia_Pedagógicos_7lr5gbhz\\ARENA\\retroarch\\system\\OpenBIOS)",
+      "       registro: [INFO] [Environ] GET_SYSTEM_DIRECTORY: \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_copia_Pedagógicos_7lr5gbhz\\ARENA\\retroarch\\system\\OpenBIOS\".",
+      "       registro: [INFO] [Environ] GET_SYSTEM_DIRECTORY: \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_copia_Pedagógicos_7lr5gbhz\\ARENA\\retroarch\\system\\OpenBIOS\".",
+      "  ok   so-a-livre: o nucleo recebeu a pasta da OpenBIOS (C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_copia_Pedagógicos_7lr5gbhz\\ARENA\\retroarch\\system\\OpenBIOS)",
       "  ok   so-a-livre: e nela so ha a openbios.bin",
       "  ok   com o aviso da BIOS livre (Este PlayStation liga com a OpenBIOS, a BIOS livre que vem no ARENA: quase todos os jogos abrem. Se algum não abrir, ponha a BIOS do console na pasta BIOS (guia 2).)",
       "",
@@ -1165,8 +1165,8 @@
     "segundos": 3.3,
     "ultimas_linhas": [
       "Caso 1 (nome arbitrario) -- status=400 resp={'ok': False, 'erro': 'Caminho da mala inválido: o arquivo precisa se chamar ARENA-troca.json.'} arquivo_criado=False",
-      "Caso 2 (nome correto, pasta diferente) -- status=200 resp={'ok': True, 'recebidos': 0, 'na_mala': 95, 'maquinas': 1, 'arquivo': 'C:\\\\Users\\\\passo\\\\AppData\\\\Local\\\\Temp\\\\arena_mala_ef75os_k\\\\ARENA\\\\pendrive_simulado\\\\ARENA-troca.json'} arquivo_criado=True",
-      "Caso 3 (sem caminho, usa o padrao, ao lado da pasta do ARENA) -- status=200 resp={'ok': True, 'recebidos': 0, 'na_mala': 95, 'maquinas': 1, 'arquivo': 'C:\\\\Users\\\\passo\\\\AppData\\\\Local\\\\Temp\\\\arena_mala_ef75os_k\\\\ARENA-troca.json'} arquivo_criado=True",
+      "Caso 2 (nome correto, pasta diferente) -- status=200 resp={'ok': True, 'recebidos': 0, 'na_mala': 95, 'maquinas': 1, 'arquivo': 'C:\\\\Users\\\\<usuario>\\\\AppData\\\\Local\\\\Temp\\\\arena_mala_ef75os_k\\\\ARENA\\\\pendrive_simulado\\\\ARENA-troca.json'} arquivo_criado=True",
+      "Caso 3 (sem caminho, usa o padrao, ao lado da pasta do ARENA) -- status=200 resp={'ok': True, 'recebidos': 0, 'na_mala': 95, 'maquinas': 1, 'arquivo': 'C:\\\\Users\\\\<usuario>\\\\AppData\\\\Local\\\\Temp\\\\arena_mala_ef75os_k\\\\ARENA-troca.json'} arquivo_criado=True",
       "",
       "RESULTADO: PASSOU"
     ],
@@ -1269,11 +1269,11 @@
     "codigo_saida": 0,
     "segundos": 17.8,
     "ultimas_linhas": [
-      "   [sem] [INFO] [Override] Redirecionando ponto de save para \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_multitap_real_ivyygttr\\PCSX-ReARMed\\CTR - Crash Team Raci",
-      "   [sem] [INFO] [Environ] GET_SAVE_DIRECTORY: \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_multitap_real_ivyygttr\\PCSX-ReARMed\".",
-      "   [sem] [libretro INFO] Loading memory card C:\\Users\\passo\\AppData\\Local\\Temp\\arena_multitap_real_ivyygttr\\PCSX-ReARMed/pcsx-card2.mcd",
-      "   [sem] [INFO] [SRAM] Salvando tipo de RAM #0 em \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_multitap_real_ivyygttr\\PCSX-ReARMed\\CTR - Crash Team Racing (USA).sr",
-      "   [sem] [INFO] [SRAM] Salvo com sucesso em \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_multitap_real_ivyygttr\\PCSX-ReARMed\\CTR - Crash Team Racing (USA).srm\".",
+      "   [sem] [INFO] [Override] Redirecionando ponto de save para \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_multitap_real_ivyygttr\\PCSX-ReARMed\\CTR - Crash Team Raci",
+      "   [sem] [INFO] [Environ] GET_SAVE_DIRECTORY: \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_multitap_real_ivyygttr\\PCSX-ReARMed\".",
+      "   [sem] [libretro INFO] Loading memory card C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_multitap_real_ivyygttr\\PCSX-ReARMed/pcsx-card2.mcd",
+      "   [sem] [INFO] [SRAM] Salvando tipo de RAM #0 em \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_multitap_real_ivyygttr\\PCSX-ReARMed\\CTR - Crash Team Racing (USA).sr",
+      "   [sem] [INFO] [SRAM] Salvo com sucesso em \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_multitap_real_ivyygttr\\PCSX-ReARMed\\CTR - Crash Team Racing (USA).srm\".",
       "   [sem] [INFO] [Core] Saved core options file to \"C:\\Projetos\\arena-console\\retroarch\\retroarch-core-options.cfg\".",
       "RESULTADO: PASSOU",
       "[protege_cfg] arquivos de verdade devolvidos como estavam antes do teste: dados\\builtin\\content_history.lpl"
@@ -1330,7 +1330,7 @@
       "  [OK] a Biblioteca abre",
       "  pronta em 556 ms | 59.7 quadros/s | parado: a pagina 0.9% de um nucleo (234.9 MB), o resto do navegador 0.6% | 318.2 MB em 10 processos",
       "",
-      "Navegadores: 20 de 20 certos (Microsoft Edge, Chrome for Testing 157.0.8103.50). Resultado: C:\\Users\\passo\\AppData\\Local\\Temp\\teste_navegadores.json"
+      "Navegadores: 20 de 20 certos (Microsoft Edge, Chrome for Testing 157.0.8103.50). Resultado: C:\\Users\\<usuario>\\AppData\\Local\\Temp\\teste_navegadores.json"
     ],
     "dados_reais_mexidos": [],
     "pastas_esquecidas_no_temp": 0,
@@ -1359,8 +1359,8 @@
     "codigo_saida": 0,
     "segundos": 25.3,
     "ultimas_linhas": [
-      "  [INFO] [Playlist] Carregando arquivo de histórico: \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_netplay_iso_gqdqq668\\hospedeiro\\builtin\\content_video_history.lpl\".",
-      "  [INFO] [Playlist] Written to file: \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_netplay_iso_gqdqq668\\hospedeiro\\builtin\\content_history.lpl\".",
+      "  [INFO] [Playlist] Carregando arquivo de histórico: \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_netplay_iso_gqdqq668\\hospedeiro\\builtin\\content_video_history.lpl\".",
+      "  [INFO] [Playlist] Written to file: \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_netplay_iso_gqdqq668\\hospedeiro\\builtin\\content_history.lpl\".",
       "  [INFO] [Netplay] Vaga de conexão 0",
       "  [INFO] [Netplay] Conexão recebida de: \"Jogador5\"",
       "  [INFO] [Netplay] Jogador5 se juntou como o jogador 5 (ping: 28 ms)",
@@ -1502,7 +1502,7 @@
     "codigo_saida": 0,
     "segundos": 4.0,
     "ultimas_linhas": [
-      "Pasta de teste: C:\\Users\\passo\\AppData\\Local\\Temp\\arena_ro_poa4kvh2",
+      "Pasta de teste: C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_ro_poa4kvh2",
       "Marcando config.json como somente-leitura (attrib +R)...",
       "ARENA subiu com dados\\ somente-leitura: True",
       "Status ao tentar gravar config: 500 | resposta: {'ok': False, 'erro': 'Não consegui concluir o pedido. Outro programa está usando esse arquivo, ou a pasta está protegida. Feche os outros programas e tente de novo.'}",
@@ -1522,7 +1522,7 @@
       "  ok     fechou pela janela",
       "  ok     o nucleo recebeu a pasta system relativa (system)",
       "  ok     gravou dentro do ARENA (retroarch\\system\\vice)",
-      "  ok     nada na pasta de nome estragado (C:\\Users\\passo\\AppData\\Local\\Temp\\arena_copia_PedagÃ³gicos__lpl9ey4)",
+      "  ok     nada na pasta de nome estragado (C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_copia_PedagÃ³gicos__lpl9ey4)",
       "  ok     o retroarch.cfg voltou com a pasta system de antes (:\\system, antes :\\system)",
       "",
       "Tudo certo.",
@@ -1685,7 +1685,7 @@
       "  ok     levou o jogo",
       "  ok     o jogo esta na lista do MSX",
       "  ok     levou a BIOS",
-      "  ok     a BIOS esta na pasta BIOS do ARENA (C:\\Users\\passo\\AppData\\Local\\Temp\\arena_copia_Pedagógicos_7rmca9yb\\ARENA\\BIOS\\neogeo.zip)",
+      "  ok     a BIOS esta na pasta BIOS do ARENA (C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_copia_Pedagógicos_7rmca9yb\\ARENA\\BIOS\\neogeo.zip)",
       "  ok     nada sobrou na pasta de fora (foi movido, nao copiado)",
       "",
       "Procurar em outra pasta: tudo certo."
@@ -1801,7 +1801,7 @@
     "codigo_saida": 0,
     "segundos": 2.1,
     "ultimas_linhas": [
-      "Pasta de teste: C:\\Users\\passo\\AppData\\Local\\Temp\\arena_queda_6n3e9l0a",
+      "Pasta de teste: C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_queda_6n3e9l0a",
       "Apelido antes: Rafa Parise Windows",
       "Codigo de saida do processo filho (137 = morto de proposito): 137",
       "config.json continua JSON valido: True",
@@ -2047,7 +2047,7 @@
       "  ..\\segredo_fora_da_pasta.png                            status=404  bloqueado",
       "  jogos/../../segredo_fora_da_pasta.png                   status=404  bloqueado",
       "  jogos\\..\\..\\segredo_fora_da_pasta.png                   status=404  bloqueado",
-      "  C:\\Users\\passo\\AppData\\Local\\Temp\\arena_travessia_16gjqb7s\\segredo_fora_da_pasta.png status=404  bloqueado",
+      "  C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_travessia_16gjqb7s\\segredo_fora_da_pasta.png status=404  bloqueado",
       "",
       "RESULTADO: PASSOU (nenhuma travessia vazou o segredo)"
     ],
@@ -2061,7 +2061,7 @@
     "segundos": 8.3,
     "ultimas_linhas": [
       "3. Emulador que NAO abre",
-      "[ARENA] C:\\Users\\passo\\AppData\\Local\\Temp\\arena_U_2j8s5637\\retroarch\\retroarch.exe -L C:\\Users\\passo\\AppData\\Local\\Temp\\arena_U_2j8s5637\\retroarch\\cores\\snes9x_libretro.dll --appendconfig C:\\Users\\passo\\AppData\\Local\\Temp\\arena_U_2j8s5637\\dados\\arena_override.cfg \"C:\\Users\\passo\\AppData\\Local\\Temp\\a",
+      "[ARENA] C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_U_2j8s5637\\retroarch\\retroarch.exe -L C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_U_2j8s5637\\retroarch\\cores\\snes9x_libretro.dll --appendconfig C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_U_2j8s5637\\dados\\arena_override.cfg \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\a",
       "[ARENA] Nao foi possivel abrir o RetroArch: emulador de mentira que nao abre",
       "[ARENA] Sessao encerrada: 0s",
       "  [OK] vigia da rede volta mesmo sem o jogo abrir (antes ficava parado) ",
@@ -2079,9 +2079,9 @@
     "segundos": 26.3,
     "ultimas_linhas": [
       "3. RetroArch abrindo a lista",
-      "     registro (PS1): [INFO] [Config] Appending config: \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_discos_pz471uaq\\PS1\\partida.cfg\". | [INFO] [Override] Redirecionando arquivo dados da memória do jogo em \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_discos_pz471uaq\\PS1\\SwanStation\\Crash Bandicoot (USA).srm\"",
+      "     registro (PS1): [INFO] [Config] Appending config: \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_discos_pz471uaq\\PS1\\partida.cfg\". | [INFO] [Override] Redirecionando arquivo dados da memória do jogo em \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_discos_pz471uaq\\PS1\\SwanStation\\Crash Bandicoot (USA).srm\"",
       "  [OK] PS1: abre pela lista e mostra imagem ",
-      "     registro (Amiga): [INFO] [Config] Appending config: \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_discos_pz471uaq\\Amiga\\partida.cfg\". | [INFO] [Override] Redirecionando arquivo dados da memória do jogo em \"C:\\Users\\passo\\AppData\\Local\\Temp\\arena_discos_pz471uaq\\Amiga\\PUAE\\Alien Breed_Disk1.srm\". | [",
+      "     registro (Amiga): [INFO] [Config] Appending config: \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_discos_pz471uaq\\Amiga\\partida.cfg\". | [INFO] [Override] Redirecionando arquivo dados da memória do jogo em \"C:\\Users\\<usuario>\\AppData\\Local\\Temp\\arena_discos_pz471uaq\\Amiga\\PUAE\\Alien Breed_Disk1.srm\". | [",
       "  [OK] Amiga: abre pela lista e mostra imagem ",
       "",
       "Varios discos: 22 de 22 certos.",
@@ -2135,7 +2135,7 @@
       "  [OK] no computador: os consoles ficam na coluna da esquerda",
       "  [OK] no computador: o jogo abre sem o controle na tela",
       "",
-      "Versao web: 19 de 19 certos. Resultado: C:\\Users\\passo\\AppData\\Local\\Temp\\teste_versao_web.json"
+      "Versao web: 19 de 19 certos. Resultado: C:\\Users\\<usuario>\\AppData\\Local\\Temp\\teste_versao_web.json"
     ],
     "dados_reais_mexidos": [],
     "pastas_esquecidas_no_temp": 0,

@@ -29,7 +29,7 @@
       "  [OK] pouca memoria",
       "  [OK] sem rede",
       "",
-      "Estresse no Android: 5 de 5 certos. Resultado: C:\\Users\\passo\\AppData\\Local\\Temp\\teste_android_estresse.json"
+      "Estresse no Android: 5 de 5 certos. Resultado: C:\\Users\\<usuario>\\AppData\\Local\\Temp\\teste_android_estresse.json"
     ],
     "dados_reais_mexidos": [],
     "pastas_esquecidas_no_temp": 0,
