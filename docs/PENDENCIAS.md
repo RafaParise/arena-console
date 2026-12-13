@@ -1290,3 +1290,6 @@ Feito (detalhe em `docs/MIGRACAO-RUST.md` e `docs/replica/atlas/recon.md`):
    `testes\teste_nativo_resistencia.py` no Windows, e montar e instalar o APK no A12.
 3. Bateria no Linux: 5 testes já falhavam antes (`test_fase2_auditoria3`, três do `test_rascunho_da_release` e o de tempo
    do `test_conferencia_paralela`).
+4. **Atlas Games 0.2.0** (a revisão para o aluno, pedido do Rafael): pronta e testada em `~/Projetos/atlas-games`
+   (ramo `versao-0.2.0`, garfo `RafaParise/atlas-games`, PR para `DOOK3DS/atlas-games`). O estado e o que falta ficam
+   no `memoria/ESTADO.md` de lá; o que cada IA pode fazer nos dois projetos, no `AGENTS.md` de lá e no daqui.
