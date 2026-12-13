@@ -9,6 +9,7 @@ mod capas;
 mod confianca;
 mod escuta;
 mod guardadas;
+mod recordes;
 mod repasse;
 mod resposta;
 mod rotas;

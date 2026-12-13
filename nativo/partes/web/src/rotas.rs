@@ -3,7 +3,7 @@
 
 use crate::confianca::{da_propria_tela, do_python, local_confiavel, DeQuem};
 use crate::resposta::{pronta, Falha, JSON};
-use crate::{avisos, capas, escuta, repasse, tela, Arena};
+use crate::{avisos, capas, escuta, recordes, repasse, tela, Arena};
 use arena_nucleo::ErroArena;
 use axum::body::to_bytes;
 use axum::extract::{DefaultBodyLimit, Request, State};
@@ -28,6 +28,8 @@ pub fn rotas(arena: Arc<Arena>) -> Router {
         .route("/_nativo/evento", any(evento))
         .route("/_nativo/eventos", any(eventos))
         .route("/api/capa", any(capa))
+        .route("/api/ranking", any(ranking))
+        .route("/api/placar", any(placar))
         .fallback(o_resto)
         .layer(from_fn(conferir_a_forma))
         .layer(DefaultBodyLimit::disable())
@@ -108,6 +110,22 @@ async fn capa(State(arena): State<Arc<Arena>>, Extension(de_quem): Extension<DeQ
         }
     }
     Ok(repasse::repassar(&arena, de_quem, pedido).await?)
+}
+
+/// Os recordes da turma (etapa R5).
+async fn ranking(State(arena): State<Arc<Arena>>, Extension(de_quem): Extension<DeQuem>, pedido: Request) -> Resultado {
+    match recordes::ranking(&arena, de_quem, pedido.method(), pedido.headers()).await {
+        Some(resposta) => Ok(resposta),
+        None => Ok(repasse::repassar(&arena, de_quem, pedido).await?),
+    }
+}
+
+/// Um recorde novo (etapa R5).
+async fn placar(State(arena): State<Arc<Arena>>, Extension(de_quem): Extension<DeQuem>, pedido: Request) -> Resultado {
+    match recordes::gravar(&arena, de_quem, pedido).await {
+        Ok(resposta) => Ok(resposta),
+        Err(pedido) => Ok(repasse::repassar(&arena, de_quem, pedido).await?),
+    }
 }
 
 /// Os arquivos da tela, o que estava guardado e, para todo o resto, o Python.

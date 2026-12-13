@@ -4,7 +4,7 @@
 use arena_nucleo::arquivos;
 use axum::body::Bytes;
 use serde_json::Value;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::sync::{Mutex, MutexGuard};
 
@@ -14,6 +14,8 @@ const ROTAS: [(&str, &str); 2] = [("/api/estado", "estado.json"), ("/api/catalog
 pub struct Guardadas {
     pasta: PathBuf,
     corpos: Mutex<HashMap<&'static str, Bytes>>,
+    /// As rotas que o Python ja respondeu NESTA abertura (o resto ainda e' da anterior).
+    desta_abertura: Mutex<HashSet<&'static str>>,
 }
 
 impl Guardadas {
@@ -23,7 +25,7 @@ impl Guardadas {
             .filter_map(|(rota, nome)| Some((*rota, Bytes::from(std::fs::read(pasta.join(nome)).ok()?))))
             .filter(|(_, corpo)| corpo.first() == Some(&b'{'))
             .collect();
-        Self { pasta, corpos: Mutex::new(corpos) }
+        Self { pasta, corpos: Mutex::new(corpos), desta_abertura: Mutex::default() }
     }
 
     fn corpos(&self) -> MutexGuard<'_, HashMap<&'static str, Bytes>> {
@@ -38,6 +40,13 @@ impl Guardadas {
         self.corpos().get(rota).cloned()
     }
 
+    /// So se o Python ja respondeu nesta abertura: a guardada da anterior pode ter jogo que saiu da pasta.
+    pub fn pegar_desta_abertura(&self, rota: &str) -> Option<Bytes> {
+        let corpos = self.corpos();
+        let nova = self.desta_abertura.lock().unwrap_or_else(|presa| presa.into_inner()).contains(rota);
+        nova.then(|| corpos.get(rota).cloned()).flatten()
+    }
+
     /// Guarda a resposta para a proxima abertura. O estado so e' guardado sem jogo aberto: na abertura seguinte nao
     /// ha jogo, e a tela mostraria a barra do jogo por engano.
     pub fn guardar(&self, rota: &str, corpo: Bytes) {
@@ -47,6 +56,7 @@ impl Guardadas {
         }
         // A trava vale ate o fim da gravacao: o disco termina com a mesma versao da memoria.
         let mut corpos = self.corpos();
+        self.desta_abertura.lock().unwrap_or_else(|presa| presa.into_inner()).insert(rota);
         if corpos.get(rota) == Some(&corpo) {
             return; // igual ao que ja estava: nada a gravar
         }
@@ -91,6 +101,10 @@ mod testes {
         primeira.guardar("/api/outra", Bytes::from_static(b"{}"));
         let segunda = Guardadas::ler(pasta.clone());
         assert_eq!(segunda.pegar("/api/catalogo").as_deref(), Some(&b"{\"jogos\": []}"[..]));
+        // A lista da abertura anterior serve para mostrar, nao para gravar recorde.
+        assert!(segunda.pegar_desta_abertura("/api/catalogo").is_none());
+        segunda.guardar("/api/catalogo", Bytes::from_static(b"{\"jogos\": []}"));
+        assert!(segunda.pegar_desta_abertura("/api/catalogo").is_some());
         assert!(segunda.pegar("/api/estado").is_none() && segunda.pegar("/api/outra").is_none());
         let _ = std::fs::remove_dir_all(&pasta);
     }

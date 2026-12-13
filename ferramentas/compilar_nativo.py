@@ -13,6 +13,10 @@ Windows usa so as DLLs que ja vem no Windows 10 e 11 (a UCRT). Ferramentas, toda
 o Rust (rustup, com os tres alvos) e o llvm-mingw portatil (github.com/mstorsjo/llvm-mingw) em C:\Projetos\ferramentas,
 que faz o papel do linker do Windows (sem o Visual Studio). Os do Linux ligam com o rust-lld, que vem com o Rust.
 
+Desde 13/12/2026 (etapa R5) o nativo leva o SQLite dentro, que e' escrito em C: o clang do mesmo llvm-mingw compila os
+tres. Para os do Linux ele precisa dos cabecalhos da musl (stdio.h e companhia), que vem prontos no Zig portatil
+(ziglang.org/download), extraido na mesma pasta de ferramentas. So os cabecalhos: o Zig em si nao roda.
+
 Desde 12/12/2026 (etapa R4) o nativo usa pacotes de fora (Axum, tokio): na primeira vez o cargo precisa de internet
 para baixar; a versao exata de cada um fica travada no nativo\Cargo.lock (--locked).
 
@@ -56,8 +60,44 @@ def achar_llvm_mingw():
                      " Ele faz o papel do linker do Windows; baixe, extraia la e rode de novo.")
 
 
+def achar_cabecalhos_da_musl():
+    """A pasta lib/libc/include do Zig mais novo em Projetos\\ferramentas (ou no ZIG_PASTA)."""
+    candidatos = [os.environ.get("ZIG_PASTA", "")]
+    candidatos += sorted(glob.glob(os.path.join(os.path.dirname(RAIZ), "ferramentas", "zig-*")), reverse=True)
+    for pasta in candidatos:
+        cabecalhos = os.path.join(pasta, "lib", "libc", "include")
+        if pasta and os.path.isfile(os.path.join(cabecalhos, "generic-musl", "stdio.h")):
+            return cabecalhos
+    raise SystemExit("Faltam os cabecalhos da musl: baixe o Zig (ziglang.org/download, o zip ou tar.xz deste sistema) e"
+                     " extraia em Projetos\\ferramentas. Ele e' gratuito e nao precisa instalar.")
+
+
+def compilador_c(alvo, clang):
+    """As variaveis que o pacote "cc" do Rust le para compilar o SQLite (C) para o alvo."""
+    sufixo = alvo.replace("-", "_")
+    if "windows" in alvo:
+        return {"CC_" + sufixo: clang}
+    processador = alvo.split("-")[0]
+    cabecalhos = achar_cabecalhos_da_musl()
+    opcoes = []
+    for parte in (processador + "-linux-musl", "generic-musl", processador + "-linux-any", "any-linux-any"):
+        pasta = os.path.join(cabecalhos, parte)
+        if os.path.isdir(pasta):
+            # Barra normal e aspas: o caminho pode ter espaco ("Area de trabalho").
+            opcoes.append("-isystem '%s'" % pasta.replace("\\", "/"))
+    pasta_bin = os.path.dirname(clang)
+    fim = ".exe" if os.name == "nt" else ""
+    return {
+        "CC_" + sufixo: os.path.join(pasta_bin, "clang" + fim),
+        "AR_" + sufixo: os.path.join(pasta_bin, "llvm-ar" + fim),
+        "CFLAGS_" + sufixo: " ".join(opcoes),
+        "CC_SHELL_ESCAPED_FLAGS": "1",                  # respeita as aspas do CFLAGS
+    }
+
+
 def ambiente(alvo, clang):
     extra = dict(os.environ)
+    extra.update(compilador_c(alvo, clang))
     if "windows" in alvo:
         extra["CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER"] = clang
         extra["PATH"] = os.path.dirname(clang) + os.pathsep + extra.get("PATH", "")      # o dlltool mora ao lado

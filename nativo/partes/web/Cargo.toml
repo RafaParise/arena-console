@@ -7,6 +7,7 @@ license.workspace = true
 
 [dependencies]
 arena-nucleo.workspace = true
+arena-banco.workspace = true
 tokio.workspace = true
 axum.workspace = true
 hyper.workspace = true

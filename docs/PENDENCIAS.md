@@ -1285,11 +1285,24 @@ Feito (detalhe em `docs/MIGRACAO-RUST.md` e `docs/replica/atlas/recon.md`):
 - **Tela**: página do jogo, ficha do console, lista ou grade, números na abertura (`testes\teste_pagina_do_jogo.py`).
 
 **Próximo passo:**
-1. **R5**: favoritos, recordes, sessões e ranking no Rust, com o conferidor que compara as respostas com as do Python.
-2. Nativo novo no **Windows** e no **A12**: só foi compilado para eles. Rodar `testes\teste_nativo.py` e
-   `testes\teste_nativo_resistencia.py` no Windows, e montar e instalar o APK no A12.
+1. ~~**R5**~~ feita em 13/12/2026 (seção abaixo). A próxima é a **R6**: indexador, identificador, capas, BIOS e arrumar.
+2. Nativo novo no **Windows** e no **A12**: só foi compilado para eles. Rodar `testes\teste_nativo.py`,
+   `testes\teste_nativo_resistencia.py` e `testes\conferir_rust_python.py` no Windows, e montar e instalar o APK no A12
+   (precisa da chave de assinatura, que está no Windows).
 3. Bateria no Linux: 5 testes já falhavam antes (`test_fase2_auditoria3`, três do `test_rascunho_da_release` e o de tempo
    do `test_conferencia_paralela`).
 4. **Atlas Games 0.2.0** (a revisão para o aluno, pedido do Rafael): pronta e testada em `~/Projetos/atlas-games`
    (ramo `versao-0.2.0`, garfo `RafaParise/atlas-games`, PR para `DOOK3DS/atlas-games`). O estado e o que falta ficam
    no `memoria/ESTADO.md` de lá; o que cada IA pode fazer nos dois projetos, no `AGENTS.md` de lá e no daqui.
+
+## 13/12/2026: R5, os recordes e o ranking no Rust
+
+Feita a partir do projeto Android Embeeded, a pedido do Rafael, e devolvida aqui. Detalhe em `docs/MIGRACAO-RUST.md`
+("R5 em detalhe").
+- `GET /api/ranking` e `POST /api/placar` saem do Rust quando o pedido é o da tela; o resto segue no Python.
+- Conferido no Linux: `testes\conferir_rust_python.py` (34 de 34, com os dois programas gravando juntos),
+  `teste_nativo.py` e `teste_nativo_resistencia.py`; os testes internos do banco também no processador do A12.
+- **Favoritos e sessões não vieram nesta etapa**, e o motivo está escrito lá: vão com a R7 e a R8.
+
+**Falta (nada disso começou):** os itens 2 (Windows e A12), 3 (os 5 testes antigos no Linux) e 4 (Atlas) da lista de
+12/12, e depois a R6.

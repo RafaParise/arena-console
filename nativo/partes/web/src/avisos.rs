@@ -8,6 +8,7 @@ use axum::response::{IntoResponse, Response};
 use serde_json::Value;
 use std::collections::VecDeque;
 use std::convert::Infallible;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tokio::sync::{mpsc, watch, OwnedSemaphorePermit, Semaphore};
@@ -35,6 +36,8 @@ pub struct Avisos {
     /// (o navegador manda o ultimo que viu, no Last-Event-ID, ao reconectar).
     ultimo: watch::Sender<u64>,
     vagas: Arc<Semaphore>,
+    /// A geracao da lista de jogos no ultimo aviso "catalogo": uma lista guardada com numero menor ja mudou.
+    geracao_do_catalogo: AtomicU64,
 }
 
 impl Avisos {
@@ -44,6 +47,7 @@ impl Avisos {
             fila: Mutex::default(),
             ultimo: watch::Sender::new(agora),
             vagas: Arc::new(Semaphore::new(OUVINTES_NO_MAXIMO)),
+            geracao_do_catalogo: AtomicU64::new(0),
         }
     }
 
@@ -57,6 +61,10 @@ impl Avisos {
             return Err(ErroArena::AvisoEstranho);
         }
         let dados = dados_em_uma_linha(corpo).ok_or(ErroArena::AvisoEstranho)?;
+        if tipo == "catalogo" {
+            let geracao = serde_json::from_str::<Value>(&dados).ok().and_then(|d| d["geracao"].as_u64()).unwrap_or(0);
+            self.geracao_do_catalogo.fetch_max(geracao, Ordering::SeqCst);
+        }
         let mut fila = self.fila();
         let numero = *self.ultimo.borrow() + 1;
         fila.push_back(Aviso { numero, tipo: tipo.to_string(), dados });
@@ -65,6 +73,10 @@ impl Avisos {
         }
         self.ultimo.send_replace(numero);
         Ok(numero)
+    }
+
+    pub fn geracao_do_catalogo(&self) -> u64 {
+        self.geracao_do_catalogo.load(Ordering::SeqCst)
     }
 
     fn depois_de(&self, visto: u64) -> Vec<Aviso> {
@@ -156,6 +168,7 @@ mod testes {
         assert!(antes > 1_790_000_000_000);
         assert_eq!(avisos.publicar("catalogo", b"{\"geracao\": 5}").unwrap(), antes + 1);
         avisos.publicar("jogo", b"").unwrap();
+        assert_eq!(avisos.geracao_do_catalogo(), 5);
         assert_eq!(
             em_texto(&avisos.depois_de(antes)),
             format!("id: {}\nevent: catalogo\ndata: {{\"geracao\":5}}\n\nid: {}\nevent: jogo\ndata: {{}}\n\n",

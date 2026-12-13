@@ -26,8 +26,8 @@ ARENA.bat / ARENA.sh / app do Android
 - **Sem o executável, ou depois de uma queda do nativo, o ARENA abre só com o Python**, como era antes
   (`ARENA_SEM_NATIVO=1` no `ARENA.bat`, `NATIVO=""` no `ARENA.sh`, `quedas == 0` no `ArenaServico.java`).
 - Código, desde a R4: `nativo\src\main.rs` (o programa), `nativo\partes\nucleo` (erros com nome, configuração, gravação
-  atômica, sistema) e `nativo\partes\web` (Axum: `rotas.rs` é o mapa, `confianca.rs` diz quem pode, `repasse.rs` fala com
-  o Python, `avisos.rs`, `capas.rs`, `escuta.rs`).
+  atômica, sistema, relógio), `nativo\partes\banco` (recordes e ranking, desde a R5) e `nativo\partes\web` (Axum: `rotas.rs` é o mapa, `confianca.rs` diz quem pode, `repasse.rs` fala com
+  o Python, `avisos.rs`, `capas.rs`, `escuta.rs`, `recordes.rs`).
 
 ## As etapas
 
@@ -57,6 +57,26 @@ ARENA.bat / ARENA.sh / app do Android
   `EventSource`, e no nativo a conexão parada não prende uma thread do Python.
 
 | **R4** (12/12/2026) | A base do Rust completo: projeto em partes, Axum e tokio, erros com nome, JSON de verdade na configuração. O comportamento é o mesmo | Linux: porta em 1 a 3 ms e lista guardada em 5 a 11 ms (antes, 12 ms). Memória 0,65 → 1,6 MB; executável do Windows 500 KB → 1,4 MB |
+| **R5** (13/12/2026) | O ranking (`GET /api/ranking`) e o recorde novo (`POST /api/placar`) direto no `dados\arena.db`; o conferidor que compara o Rust com o Python | PC Linux: ranking 41 ms → **0,8 ms**. Executável do Windows 1,4 → 3,2 MB (o SQLite vai dentro) |
+
+### R5 em detalhe (o banco com dois donos)
+
+- **Os dois programas usam o mesmo `arena.db`.** O SQLite tranca o arquivo durante cada gravação, até entre programas
+  diferentes, e os dois esperam até 15 s pela vez. Conferido: 200 recordes gravados ao mesmo tempo pelos dois, nenhum
+  perdido, nenhum número de chegada repetido.
+- **Criar, atualizar e trocar um banco estragado continua só no Python**, na abertura. O Rust não cria o arquivo, só
+  usa depois de o Python abrir e fecha a cada pedido (o pen drive pode sair, e o "Começar do zero" pode apagar).
+- **O Rust responde só o caminho simples**, que é o que a tela manda. Pontuação escrita torta, apelido com emoji, jogo
+  que saiu da lista, outro site, banco com problema: o pedido vai inteiro ao Python, que tem as mensagens.
+- **Depois de gravar, o pedido nunca é repassado**: entraria duas vezes. Por isso tudo o que pode falhar (até a conta
+  dos pendentes) vem antes de confirmar a transação.
+- **O jogo é procurado na lista que o Python deu nesta abertura**, e só se ela não mudou depois (o número da geração do
+  aviso `catalogo`). A lista guardada da abertura anterior serve para mostrar, nunca para gravar.
+- **Ficou no Python, de propósito:**
+  - *favoritos*: moram no `config.json`, que precisa ter um dono só (dois programas gravando o arquivo inteiro apagariam
+    a mudança um do outro), e a resposta leva as opções gráficas calculadas. Vão junto com a R7;
+  - *sessões* (o tempo de jogo): quem abre e fecha a sessão é quem abre o jogo. Vão junto com a R8. O ranking do tempo,
+    que só lê, já é do Rust.
 
 ## O Rust completo (decisões do Rafael, 12/12/2026)
 
@@ -65,16 +85,16 @@ Depois da análise do Atlas Games, do aluno DOOK3DS (`docs\replica\atlas\recon.m
 1. **O Python sai por grupos de rotas.** Cada grupo passa para o Rust e é comparado com a resposta do Python; o Python
    só sai do pacote quando a última rota passar nos mesmos testes. O ARENA funciona o tempo todo.
 2. **Axum e tokio**, como no Atlas. Todo pacote novo se escolhe no `nativo\Cargo.toml`, com só os recursos usados e a
-   versão travada no `Cargo.lock`. São 44 pacotes, todos com licença compatível com a GPL-3.0.
+   versão travada no `Cargo.lock`. Eram 44 pacotes na R4 e são 54 na R5, todos com licença compatível com a GPL-3.0.
 3. **A tela continua** em HTML e JavaScript, igual em todos os aparelhos, e ganha quatro ideias do Atlas: ficha do console,
    lista ou grade, página do jogo e números na abertura.
 
 | Etapa | O que entra |
 |---|---|
-| R5 | Banco: favoritos, recordes, sessões, ranking; e o conferidor que compara as respostas do Rust e do Python |
+| R5 (feita) | Banco: recordes e ranking; e o conferidor que compara as respostas do Rust e do Python |
 | R6 | Indexador, identificador, capas, BIOS, arrumar (só leitura primeiro) |
-| R7 | Hardware, gráficos e a linha de comando do RetroArch, comparada texto a texto com a do Python |
-| R8 | Abrir e acompanhar o jogo, emuladores de fora, controles, prioridade |
+| R7 | Os favoritos e o resto do `config.json`, hardware, gráficos e a linha de comando do RetroArch, comparada texto a texto com a do Python |
+| R8 | Abrir e acompanhar o jogo (com as sessões), emuladores de fora, controles, prioridade |
 | R9 | Amigos, partidas, repasse, celular como controle |
 | R10 | Downloads, recomps, equipamentos, Android; o Python sai do pacote |
 
@@ -106,7 +126,11 @@ resolva. Até agora não apareceu nenhum.
   com o llvm-mingw; Linux e Android `x86_64`/`aarch64-unknown-linux-musl` com o `rust-lld`, sem o NDK), roda o
   `cargo test` e copia para `servidor\arena-nativo.exe`, `servidor\arena-nativo-linux-x86_64` e
   `servidor\arena-nativo-linux-aarch64`. O `ferramentas\montar_android.py` põe o de ARM64 no APK como
-  `lib\arm64-v8a\libarenanativo.so`. O aluno nunca compila.
+  `lib\arm64-v8a\libarenanativo.so`. O aluno nunca compila. Desde a R5, o SQLite (em C) é compilado pelo clang do
+  próprio llvm-mingw; para o Linux e o Android, ele usa os cabeçalhos da musl que vêm no Zig portátil
+  (`Projetos\ferramentas\zig-*`, de ziglang.org/download; nada se instala).
+- `testes\conferir_rust_python.py`: faz cada pedido direto ao Python e pelo nativo e compara o código, o JSON e a linha
+  que ficou no banco (34 conferências na R5). **Etapa nova: acrescente os pedidos dela ali antes de ligar a rota.**
 - `testes\teste_nativo.py`: ponta a ponta numa cópia do ARENA (tempos, segurança, capas, avisos, o Python fechando).
   Desde a R4 roda também no Linux (`servidor/python-linux/bin/python3.13 testes/teste_nativo.py`).
 - `testes\teste_nativo_resistencia.py`: maus tratos (pedido malformado, conexão calada, ouvintes demais, corpo grande,

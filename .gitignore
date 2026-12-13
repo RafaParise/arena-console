@@ -168,3 +168,7 @@ nativo/target/
 servidor/arena-nativo.exe
 servidor/arena-nativo-linux-*
 servidor/arena-nativo-licencas.txt
+
+# A mesa de quem esta trabalhando aqui (comandos "vez" e "ponte" do Rafael): so deste computador
+/VEZ.json
+/memoria/VEZ.json

@@ -1,0 +1,13 @@
+[package]
+name = "arena-banco"
+description = "O banco de recordes e de tempo de jogo (dados/arena.db)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rusqlite.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+arena-nucleo.workspace = true
