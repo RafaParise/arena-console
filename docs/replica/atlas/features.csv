@@ -1,0 +1,22 @@
+feature,area,priority,original,clone,notes
+Projeto dividido em partes (crates),base,must,yes,no,etapa R4; o arena.py tem 9.781 linhas
+Erros com nome e mensagem num lugar so,base,must,yes,partial,o ARENA tem motivo_do_erro.py para os jogos
+Banco de sessoes,base,must,partial,yes,no Atlas a sessao nunca recebe o fim
+Gravacao atomica da configuracao,base,must,no,yes,arena.gravar_texto_atomico
+So o proprio aparelho fala com o servidor (Host e Origin),seguranca,must,no,yes,o Atlas aceita pedido de qualquer site
+Ficha do console (ano e processador e memoria),tela,should,yes,no,vira conteudo de aula
+Lista ou grade na biblioteca,tela,should,yes,no,
+Pagina propria do jogo,tela,could,partial,partial,quebra no Atlas com a resposta do servidor
+Numeros da biblioteca na tela inicial,tela,could,partial,no,
+Favoritos,tela,must,no,yes,a tela do Atlas chama toggle_favorite que nao existe
+Indexar jogos,jogos,must,partial,yes,o Atlas so acha jogo dentro de pasta propria
+Identificar o jogo pelo cabecalho,jogos,must,partial,yes,no Atlas so o NES passou no teste
+Organizar jogos soltos,jogos,must,partial,yes,o Atlas sobrescreve arquivo de mesmo nome
+Conferir BIOS pela marca,jogos,must,partial,yes,marcas do Saturn e do Dreamcast nao sao reais
+Abrir o jogo no RetroArch,jogos,must,partial,yes,Windows; 4 consoles com nome de nucleo errado
+Nota do computador e perfil de video,video,must,partial,yes,
+Partida entre casas,rede,must,no,yes,repasse no protocolo do RetroArch
+Abrir porta no roteador (UPnP),rede,could,no,yes,internet_de_casa.py; no Atlas e' uma funcao vazia
+Janela nativa (Tauri),janela,could,partial,skip,decisao D4; nao testada no Windows aqui
+Instalador MSI,janela,could,yes,skip,o ARENA e' portatil
+Registro e firewall e inicio automatico,janela,could,partial,skip,proibido no ARENA
