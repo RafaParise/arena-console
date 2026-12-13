@@ -1277,3 +1277,16 @@ Feito (detalhe em `docs/MIGRACAO-RUST.md` e no mapa `docs/arena-blueprints/LEIA.
 3. Na raiz há 5 geradores novos do "BancadaSync" (`0*_*BancadaSync*.ps1` e afins, 14/11 14h49), sem commit: não rodar
    aqui (o 01 reescreve o `CLAUDE.md`); o lugar deles parece ser o univo-sync.
 4. Entalhe da câmera (ideia do `styles.xml`): só com teste no aparelho; o WebView pode não informar a área segura.
+
+## 12/12/2026: o Rust completo começou (R4) e as ideias do Atlas Games
+
+Feito (detalhe em `docs/MIGRACAO-RUST.md` e `docs/replica/atlas/recon.md`):
+- **R4**: o nativo em partes (`nativo\partes`), com Axum e tokio. Testado de ponta a ponta no Linux.
+- **Tela**: página do jogo, ficha do console, lista ou grade, números na abertura (`testes\teste_pagina_do_jogo.py`).
+
+**Próximo passo:**
+1. **R5**: favoritos, recordes, sessões e ranking no Rust, com o conferidor que compara as respostas com as do Python.
+2. Nativo novo no **Windows** e no **A12**: só foi compilado para eles. Rodar `testes\teste_nativo.py` e
+   `testes\teste_nativo_resistencia.py` no Windows, e montar e instalar o APK no A12.
+3. Bateria no Linux: 5 testes já falhavam antes (`test_fase2_auditoria3`, três do `test_rascunho_da_release` e o de tempo
+   do `test_conferencia_paralela`).

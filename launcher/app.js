@@ -793,6 +793,7 @@ function linhaDoJogo(jogo) {
     if (evento.key === "Enter" || evento.key === " ") {
       evento.preventDefault();
       selecionarJogo(jogo);
+      abrirDetalhes();
     } else if ((evento.key === "f" || evento.key === "F") && !evento.ctrlKey && !evento.altKey && !evento.metaKey) {
       // F favorita o jogo em foco (14/11/2026); a lista se redesenha, e o foco volta ao mesmo jogo.
       evento.preventDefault();
@@ -916,6 +917,7 @@ function desenharDetalhes() {
     multiplayerBotao.disabled = true;
     $("#dicaMesmoComputador").hidden = true;
     gerirBotao.disabled = true;
+    $("#btnFavoritarSelecionado").disabled = true;
     consoleBotao.hidden = true;
     $("#btnAtualizarCapa").disabled = true;
     $("#detalhesAviso").hidden = true;
@@ -943,6 +945,12 @@ function desenharDetalhes() {
   $("#detalhesPlataforma").textContent = jogo.plataforma_nome;
   $("#detalhesTamanho").textContent = formatarMb(jogo.tamanho_mb) + (discos > 1 ? ` · ${discos} discos` : "");
   $("#detalhesOrigem").textContent = jogo.origem_rotulo;
+  $("#detalhesJogadores").textContent = textoJogadores(jogo.jogadores_max);
+  const favorito = (estado.config.favoritos || []).includes(jogo.id);
+  $("#btnFavoritarSelecionado").disabled = false;
+  $("#btnFavoritarSelecionado").textContent = favorito ? "★ Tirar dos favoritos" : "☆ Favoritar";
+  desenharFicha(jogo);
+  if (detalhesAbertos()) mostrarTempoDeJogo(jogo);
   // A versao para PC deste jogo (servidor\recomps.py; 13/11/2026: sem pergunta no Jogar). Um botao so: baixar e
   // jogar por ela; ja baixada, trocar entre ela e o emulador. O Jogar agora abre pela que estiver escolhida.
   desenharRecompDoJogo(jogo);
@@ -994,16 +1002,19 @@ async function abrirEscolhaConsole(jogo) {
 
 // --------------------------------------------------------------------------
 // O painel do jogo como barra retratil (13/11/2026, pedido do Rafael: "nenhum botao ou recurso das versoes de pc deve
-// ficar de fora das outras versoes, mas adaptado para o celular"). Na tela larga ele fica sempre a direita; na
-// estreita (a mesma medida do estilo.css) ele entra pela direita ao tocar na capa ou na alca "Jogo".
+// ficar de fora das outras versoes, mas adaptado para o celular"). Desde 12/12/2026 vale em toda largura: na tela
+// larga ele e' a pagina do jogo, que cobre a lista; na estreita (a mesma medida do estilo.css) entra pela direita.
+// Abre ao tocar na capa, com o Enter ou pela alca "Jogo".
 // --------------------------------------------------------------------------
 const TELA_ESTREITA = "(max-width: 1050px)";
 const telaEstreita = () => !!(window.matchMedia && matchMedia(TELA_ESTREITA).matches);
 const detalhesAbertos = () => $("#detalhesJogo").classList.contains("detalhes--aberto");
 
 function abrirDetalhes() {
-  if (!telaEstreita()) return;
   $("#detalhesJogo").classList.add("detalhes--aberto");
+  // Na tela larga a pagina cobre a lista inteira: o Tab e o leitor de tela nao podem cair atras dela.
+  $(".conteudo").inert = !telaEstreita();
+  mostrarTempoDeJogo(estado.jogoSelecionado);
   $("#btnAbrirDetalhes").setAttribute("aria-expanded", "true");
   // O foco vai para dentro (quem usa teclado ou leitor de tela): o Jogar agora, ou o Fechar sem jogo escolhido.
   setTimeout(() => {
@@ -1016,6 +1027,7 @@ function fecharDetalhes({ devolverFoco = false } = {}) {
   if (!detalhesAbertos()) return;
   const focoDentro = $("#detalhesJogo").contains(document.activeElement);
   $("#detalhesJogo").classList.remove("detalhes--aberto");
+  $(".conteudo").inert = false;
   $("#btnAbrirDetalhes").setAttribute("aria-expanded", "false");
   if (devolverFoco || focoDentro) {
     const cartao = document.querySelector("#listaJogos .jogo--selecionado .jogo-abrir");
@@ -1033,10 +1045,65 @@ function selecionarJogo(jogo) {
   desenharDetalhes();
 }
 
+// A ficha do console do jogo (launcher/fichas.js). Console sem ficha (os de fantasia, o PC): nada aparece.
+function desenharFicha(jogo) {
+  const ficha = FICHAS_DOS_CONSOLES[jogo.plataforma];
+  $("#fichaDoConsole").hidden = !ficha;
+  if (!ficha) return;
+  $("#fichaTitulo").textContent = `Ficha do console: ${jogo.plataforma_nome}`;
+  const linhas = ficha.flatMap((valor, i) => {
+    if (!valor) return [];
+    const linha = document.createElement("div");
+    const rotulo = document.createElement("dt");
+    const dado = document.createElement("dd");
+    rotulo.textContent = ROTULOS_DA_FICHA[i];
+    dado.textContent = valor;
+    linha.append(rotulo, dado);
+    return [linha];
+  });
+  $("#fichaDados").replaceChildren(...linhas);
+}
+
+// Quanto este aluno ja jogou: vem do banco, por isso so e' pedido quando a pagina do jogo abre.
+async function mostrarTempoDeJogo(jogo) {
+  $("#linhaTempoDeJogo").hidden = $("#linhaUltimaVez").hidden = true;
+  if (!jogo) return;
+  let jogado = null;
+  try {
+    jogado = (await pedir("/api/jogo?id=" + encodeURIComponent(jogo.id))).jogado;
+  } catch { return; }       // a pagina vale sem isso
+  // Enquanto a resposta vinha, a pessoa pode ter aberto outro jogo.
+  if (!jogado || !jogado.vezes || estado.jogoSelecionado?.id !== jogo.id) return;
+  $("#detalhesTempo").textContent =
+    `${formatarTempo(jogado.segundos)} em ${jogado.vezes} ${jogado.vezes === 1 ? "vez" : "vezes"}`;
+  $("#linhaTempoDeJogo").hidden = false;
+  const ultima = new Date(jogado.ultima);
+  if (!Number.isNaN(ultima.getTime())) {
+    $("#detalhesUltima").textContent = ultima.toLocaleDateString("pt-BR");
+    $("#linhaUltimaVez").hidden = false;
+  }
+}
+
+// Os numeros da abertura: so sem busca e sem filtro, para nao tomar o lugar dos jogos.
+function desenharNumeros() {
+  const naLista = new Set(estado.jogos.map((jogo) => jogo.id));
+  const quantos = (ids) => (ids || []).filter((id) => naLista.has(id)).length;
+  $("#numeroJogos").textContent = numeroBr(estado.jogos.length);
+  $("#numeroFavoritos").textContent = numeroBr(quantos(estado.config.favoritos));
+  $("#numeroRecentes").textContent = numeroBr(quantos(estado.config.recentes));
+  $("#numeroConsoles").textContent = numeroBr(new Set(estado.jogos.map((jogo) => jogo.plataforma)).size);
+  $("#numerosDaBiblioteca").hidden = !estado.jogos.length || estado.busca.trim() !== "" ||
+    Boolean(estado.filtroPlataforma) || estado.filtroRapido !== "todos" || Boolean(estado.soOsQueAbrem);
+}
+
 function desenharJogos() {
   const lista = $("#listaJogos");
   const vazio = $("#vazio");
   const visiveis = jogosVisiveis();
+  const emLista = estado.config.jogos_em_lista === true;
+  lista.classList.toggle("jogos--lista", emLista);
+  $("#btnListaOuGrade").setAttribute("aria-pressed", String(emLista));
+  desenharNumeros();
 
   $("#contaVisivel").textContent =
     visiveis.length === estado.jogos.length
@@ -6733,7 +6800,7 @@ function ligarEventos() {
     const item = evento.target.closest(".jogo");
     if (item) {
       selecionarJogo(acharJogo(item.dataset.jogo));
-      if (!alvo) abrirDetalhes();       // so na tela estreita (no PC o painel ja esta a vista)
+      if (!alvo) abrirDetalhes();
     }
     if (!alvo) return;
     const jogo = acharJogo(alvo.closest(".jogo").dataset.jogo);
@@ -6768,12 +6835,33 @@ function ligarEventos() {
       fecharDetalhes();
     });
   }
-  // Girou o celular para uma tela larga: o painel volta ao lugar de sempre, sem a classe de aberto.
+  // Girou o celular: a barra vira pagina (ou a pagina vira barra), e so a pagina cobre a lista.
   if (window.matchMedia) {
     const medida = matchMedia(TELA_ESTREITA);
-    const aoMudar = () => { if (!medida.matches) fecharDetalhes(); };
+    const aoMudar = () => { $(".conteudo").inert = detalhesAbertos() && !medida.matches; };
     if (medida.addEventListener) medida.addEventListener("change", aoMudar);
   }
+
+  $("#btnFavoritarSelecionado").addEventListener("click", async () => {
+    if (!estado.jogoSelecionado) return;
+    await alternarFavorito(estado.jogoSelecionado);
+    desenharDetalhes();
+  });
+  $("#btnListaOuGrade").addEventListener("click", async () => {
+    try {
+      await salvarConfig({ jogos_em_lista: estado.config.jogos_em_lista !== true });
+      desenharJogos();
+    } catch (falha) {
+      recado(falha.message, true);
+    }
+  });
+  $("#numerosDaBiblioteca").addEventListener("click", (evento) => {
+    const numero = evento.target.closest("[data-filtro]");
+    if (!numero) return;
+    marcarFiltroRapido(numero.dataset.filtro);
+    estado.limite = PASSO_LIMITE;
+    desenharJogos();
+  });
 
   $("#btnMais").addEventListener("click", () => {
     estado.limite += PASSO_LIMITE;

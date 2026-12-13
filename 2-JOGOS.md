@@ -1458,6 +1458,19 @@ Em Ajustes → Máquina → Onde ficam os jogos:
    vão para o cartão e toque em **Levar os marcados**. O ARENA copia, confere e só depois apaga da memória; se faltar espaço ou der
    erro, o jogo fica onde estava. Os saves continuam valendo. Não tire o cartão enquanto a mudança anda.
 
+## A página do jogo, a lista e os números (12/12/2026)
+
+- **Página do jogo:** clique na **capa** (ou aperte **Enter** com o jogo selecionado). Ela mostra a capa grande, o tamanho,
+  quantos jogam, o **tempo que você já jogou**, a última vez e todos os botões. O **Fechar** ou o **Esc** volta à lista.
+  Clicar no **nome** continua abrindo o jogo na hora.
+- **Ficha do console:** embaixo da página, o ano, o fabricante, o processador, o vídeo e a memória do console. Boa para
+  comparar: o Atari 2600 tinha 128 **bytes** de memória.
+- **☰ Lista:** ao lado dos filtros, troca a grade de capas por uma lista compacta. O ARENA lembra a escolha.
+- **Números da biblioteca:** no alto, na abertura: jogos, favoritos, jogados há pouco e consoles com jogos. Clique num
+  deles para ver os jogos.
+
+As quatro ideias vieram do Atlas Games, do aluno [DOOK3DS](https://github.com/DOOK3DS/atlas-games).
+
 ## Favoritos, jogos repetidos e o cartão SD (13/11/2026)
 
 ### Favoritos

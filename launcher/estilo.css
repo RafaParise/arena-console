@@ -565,6 +565,31 @@ input::placeholder { color: var(--texto-apagado); }
 
 .jogos[hidden] { display: none; }
 
+/* A lista compacta (12/12/2026, ideia do Atlas Games): uma linha por jogo, com a capa pequena. */
+.jogos.jogos--lista { grid-template-columns: 1fr; gap: .4rem; }
+.jogos--lista .jogo { flex-direction: row; align-items: center; border-radius: 10px; background: var(--painel); }
+.jogos--lista .jogo:hover { transform: none; }
+.jogos--lista .jogo-faixa { width: 4px; height: auto; align-self: stretch; }
+.jogos--lista .jogo-cover { width: 48px; flex: 0 0 48px; border-bottom: 0; }
+.jogos--lista .midia-etiqueta { font-size: .7rem; letter-spacing: 0; }
+.jogos--lista .jogo-corpo { flex-direction: row; align-items: center; min-width: 0; padding: .35rem 3.4rem .35rem .8rem; }
+.jogos--lista .jogo-abrir { flex: 1; min-width: 0; }
+.jogos--lista .jogo-titulo { -webkit-line-clamp: 1; }
+.jogos--lista .desempenho { margin-top: 2px; }
+.jogos--lista .jogo-favorito { top: 50%; transform: translateY(-50%); }
+
+/* Os numeros da biblioteca, na abertura. */
+.numeros { display: flex; flex-wrap: wrap; gap: .5rem; }
+.numeros[hidden] { display: none; }
+.numero {
+  flex: 1 1 130px; border: 1px solid var(--borda); border-radius: 12px; padding: .5rem .9rem; text-align: left;
+  background: color-mix(in srgb, var(--painel) 88%, transparent); color: var(--texto-fraco);
+  font: inherit; font-size: var(--t-peq);
+}
+.numero strong { display: block; font: 600 var(--t-med) var(--fonte-numero); color: var(--texto); }
+button.numero { cursor: pointer; }
+button.numero:hover { border-color: var(--azul); color: var(--texto); }
+
 .jogo {
   min-width: 0;
   display: flex;
@@ -841,17 +866,41 @@ input::placeholder { color: var(--texto-apagado); }
 .desempenho--cinza    { background: #2e2e36; color: #c9c9d4; }   /* nao abre neste PC */
 
 /* ========================= PAINEL DE DETALHES ========================= */
+/* A pagina do jogo cobre a lista (o trilho dos consoles e o topo continuam a vista). Fechada, sai da tela e do Tab. */
+.corpo { position: relative; }
 .detalhes-jogo {
-  width: 265px;
-  flex: 0 0 265px;
-  margin: var(--gap-g) var(--gap-g) var(--gap-g) 0;
-  border: 1px solid var(--borda);
-  border-radius: 16px;
+  position: absolute;
+  inset: 0 0 0 var(--trilho-larg);
+  z-index: 12;
+  border-left: 1px solid var(--borda);
   background: linear-gradient(180deg, var(--painel-alto), var(--painel));
   overflow-y: auto;
   overflow-x: hidden;
-  align-self: stretch;
+  visibility: hidden;
 }
+.detalhes-jogo.detalhes--aberto { visibility: visible; }
+@media (min-width: 1051px) {
+  .detalhes-jogo {
+    display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 820px); grid-template-rows: auto 1fr;
+    justify-content: center; column-gap: 2rem; padding: 1rem 1.5rem 2rem;
+  }
+  .detalhes-jogo .detalhes-fechar { grid-column: 1 / -1; justify-self: start; margin-bottom: 1rem; }
+  .detalhes-jogo .detalhes-fechar span { display: none; }
+  .detalhes-jogo .detalhes-fechar::before { content: "‹ "; white-space: pre; }
+  .detalhes-jogo .detalhes-capa { border-radius: 16px; overflow: hidden; align-self: start; }
+  .detalhes-jogo .detalhes-corpo { padding: 0; }
+  .detalhes-jogo .detalhes-corpo h2 { font-size: var(--t-grande, 1.9rem); }
+  .detalhes-jogo .detalhes-descricao--sinopse { max-height: none; }
+  .detalhes-jogo .detalhes-meta { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem 1.2rem; }
+  .detalhes-jogo .detalhes-acoes { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: .6rem; }
+  .detalhes-jogo .detalhes-dica { grid-column: 1 / -1; }
+}
+.ficha { margin-top: 1.2rem; }
+.ficha h3 { margin: 0 0 .5rem; font: 600 var(--t-base) var(--fonte-titulo); }
+.ficha-dados { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem; margin: 0; }
+.ficha-dados div { border: 1px solid var(--borda); border-radius: 10px; padding: .5rem .7rem; }
+.ficha-dados dt { color: var(--texto-apagado); font-size: var(--t-micro); }
+.ficha-dados dd { margin: .1rem 0 0; font-size: var(--t-peq); }
 .detalhes-capa {
   position: relative;
   aspect-ratio: 1 / 1.12;
@@ -869,7 +918,7 @@ input::placeholder { color: var(--texto-apagado); }
 .detalhes-capa .capa-imagem { z-index: 1; object-fit: contain; padding: 4%; box-sizing: border-box;
   filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
 .detalhes-corpo { padding: 1rem; }
-.detalhes-alca, .detalhes-fechar { display: none; }
+.detalhes-alca { display: none; }
 .detalhes-kicker { color: var(--destaque-texto); font-size: var(--t-micro); text-transform: uppercase; letter-spacing: .08em; }
 .detalhes-corpo h2 { margin: .3rem 0 .5rem; font: 600 var(--t-med) var(--fonte-titulo); }
 .detalhes-descricao { color: var(--texto-fraco); font-size: var(--t-peq); white-space: pre-line; }
@@ -901,7 +950,7 @@ input::placeholder { color: var(--texto-apagado); }
 .detalhes-meta dt { color: var(--texto-apagado); font-size: var(--t-micro); }
 .detalhes-meta dd { margin: .1rem 0 0; font-size: var(--t-peq); }
 .detalhes-acoes { display: grid; gap: .45rem; }
-.detalhes-acoes .botao { width: 100%; }
+.detalhes-acoes .botao { width: 100%; text-align: center; }
 /* "Desafio em rede" num jogo sem partida em dois computadores: continua
    clicavel (explica como jogar junto no mesmo computador), so mais apagado. */
 .botao--esmaecido { opacity: .55; }
@@ -1251,7 +1300,7 @@ input::placeholder { color: var(--texto-apagado); }
   /* O painel do jogo vira uma barra retratil que entra pela direita (13/11/2026; antes sumia, e o Desafio em rede,
      os saves e a capa ficavam fora do celular). Fechada, sai da tela e do Tab (visibility). */
   .detalhes-jogo {
-    position: fixed; top: 0; right: 0; bottom: 0; z-index: 25;
+    position: fixed; inset: 0 0 0 auto; z-index: 25;
     width: min(320px, 88vw); flex: none; margin: 0;
     border-radius: 16px 0 0 16px; border-right: 0;
     box-shadow: -12px 0 32px rgba(0, 0, 0, .45);
@@ -1330,7 +1379,7 @@ input::placeholder { color: var(--texto-apagado); }
   }
   .topo-acoes > .botao { flex: 0 0 auto; white-space: nowrap; padding: .3rem .6rem; font-size: var(--t-peq);
                          min-height: 38px; }
-  .detalhes-jogo .detalhes-capa { max-height: 42vh; }
+  .detalhes-jogo .detalhes-capa { aspect-ratio: auto; height: 42vh; }
 }
 @media (max-height: 500px), (max-width: 1050px) {
   .faixa-teclas { font-size: var(--t-peq); gap: .2rem .9rem; padding: .3rem .75rem; border-bottom-width: 1px; }
@@ -1339,6 +1388,12 @@ input::placeholder { color: var(--texto-apagado); }
 /* So o icone dos Equipamentos onde o topo aperta (o nome fica no aria-label). */
 @media (max-height: 500px), (max-width: 700px) {
   .rotulo-compacto { display: none; }
+}
+/* Os numeros no celular: deitado, dao lugar aos jogos; de pe, uma faixa baixa com os quatro. */
+@media (max-height: 500px) { .numeros { display: none; } }
+@media (max-width: 700px) {
+  .numeros { flex-wrap: nowrap; gap: .3rem; }
+  .numero { flex: 1 1 0; min-width: 0; padding: .35rem .4rem; text-align: center; font-size: var(--t-micro); }
 }
 
 /* Celular (de pe ou deitado, como o app do Android): os consoles sem jogo

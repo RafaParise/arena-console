@@ -937,6 +937,7 @@ window.ARENA_DADOS = {
   "formato_da_imagem": "automatico",
   "fundo_animado": "automatico",
   "jeito_de_abrir": {},
+  "jogos_em_lista": false,
   "lossless_mais_quadros": false,
   "lossless_scaling": false,
   "mfg_super_motion": "automatico",

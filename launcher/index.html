@@ -120,6 +120,14 @@
 
   <!-- ---------- LISTA DE JOGOS ---------- -->
   <section class="conteudo">
+    <!-- Os numeros da biblioteca (12/12/2026, ideia do Atlas Games, do aluno DOOK3DS): so na abertura, sem busca nem
+         filtro. Cada um leva aos jogos que ele conta. -->
+    <div class="numeros" id="numerosDaBiblioteca" role="group" aria-label="Sua biblioteca em números" hidden>
+      <button class="numero" type="button" data-filtro="todos"><strong id="numeroJogos">0</strong> jogos</button>
+      <button class="numero" type="button" data-filtro="favoritos"><strong id="numeroFavoritos">0</strong> favoritos</button>
+      <button class="numero" type="button" data-filtro="recentes"><strong id="numeroRecentes">0</strong> jogados há pouco</button>
+      <span class="numero"><strong id="numeroConsoles">0</strong> consoles com jogos</span>
+    </div>
     <div class="filtro">
       <input id="campoBusca" type="search" placeholder="Procurar por nome do jogo"
              autocomplete="off" aria-label="Procurar jogo">
@@ -130,6 +138,8 @@
         <button class="filtro-rapido" id="btnSoOsQueAbrem" type="button" aria-pressed="false"
                 title="Esconde os jogos que ainda não abrem neste aparelho (falta emulador, núcleo ou BIOS)">Só os que abrem aqui</button>
       </div>
+      <button class="filtro-rapido" id="btnListaOuGrade" type="button" aria-pressed="false"
+              title="Troca entre a grade de capas e a lista compacta">☰ Lista</button>
       <span class="filtro-conta" id="contaVisivel"></span>
     </div>
 
@@ -159,7 +169,9 @@
     </div>
   </section>
 
-  <!-- Na tela estreita (celular, tablet, janela pela metade) o painel do jogo vira uma barra que entra pela direita
+  <!-- A pagina do jogo (12/12/2026, ideia do Atlas Games): na tela larga ela cobre a lista, com a capa grande, os
+       dados e a ficha do console. Antes era um painel sempre a direita; agora a lista usa a largura toda.
+       Na tela estreita (celular, tablet, janela pela metade) ela e' uma barra que entra pela direita
        (13/11/2026, pedido do Rafael: nada do PC fica de fora do celular -- o Desafio em rede, os saves, a capa...).
        Abre ao tocar na capa ou na alca "Jogo"; fecha no Fechar, no Esc, no voltar do Android ou tocando fora. -->
   <button class="botao detalhes-alca" id="btnAbrirDetalhes" type="button" aria-controls="detalhesJogo"
@@ -185,6 +197,9 @@
         <div><dt>Console</dt><dd id="detalhesPlataforma">—</dd></div>
         <div><dt>Tamanho</dt><dd id="detalhesTamanho">—</dd></div>
         <div><dt>Origem</dt><dd id="detalhesOrigem">—</dd></div>
+        <div><dt>Jogadores</dt><dd id="detalhesJogadores">—</dd></div>
+        <div id="linhaTempoDeJogo" hidden><dt>Tempo jogado</dt><dd id="detalhesTempo">—</dd></div>
+        <div id="linhaUltimaVez" hidden><dt>Última vez</dt><dd id="detalhesUltima">—</dd></div>
       </dl>
       <div class="detalhes-acoes">
         <button class="botao botao--principal" id="btnJogarSelecionado" type="button" disabled>Jogar agora</button>
@@ -192,6 +207,7 @@
                 aria-describedby="dicaMesmoComputador">Desafio em rede</button>
         <p class="detalhes-dica" id="dicaMesmoComputador" hidden></p>
         <button class="botao" id="btnGerirSelecionado" type="button" disabled>Saves e cheats</button>
+        <button class="botao" id="btnFavoritarSelecionado" type="button" disabled>☆ Favoritar</button>
         <button class="botao" id="btnPlacarSelecionado" type="button" hidden>Registrar pontos</button>
         <button class="botao" id="btnEscolherConsole" type="button" hidden data-so-windows>Escolher console</button>
       </div>
@@ -200,6 +216,10 @@
         <label class="botao" for="campoEnviarCapa" id="lblEnviarCapa" data-so-windows>Enviar capa</label>
         <input id="campoEnviarCapa" type="file" accept="image/png,image/jpeg,image/webp" hidden>
       </div>
+      <section class="ficha" id="fichaDoConsole" aria-labelledby="fichaTitulo" hidden>
+        <h3 id="fichaTitulo">Ficha do console</h3>
+        <dl class="ficha-dados" id="fichaDados"></dl>
+      </section>
     </div>
   </aside>
 </main>
@@ -1790,6 +1810,7 @@
 <script src="pixel-sprites.js"></script>
 <script src="galaxy-background.js"></script>
 <script src="field-background.js"></script>
+<script src="fichas.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

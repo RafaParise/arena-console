@@ -25,6 +25,7 @@ Uso nos testes:
         nav.foto("tela.png")
 """
 import base64
+import glob
 import json
 import os
 import socket
@@ -47,6 +48,9 @@ CANDIDATOS = [
     os.path.join(_LOCAL, r"Google\Chrome\Application\chrome.exe"),
     os.path.join(_LOCAL, r"Microsoft\Edge\Application\msedge.exe"),
 ]
+if os.name != "nt":     # no Linux: o Chromium so de teste, sem janela, que o Playwright baixa (nunca o do usuario)
+    CANDIDATOS = sorted(glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium_headless_shell-*/*/*headless*shell")),
+                        reverse=True)
 
 
 def achar_navegador():

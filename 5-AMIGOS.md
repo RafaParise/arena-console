@@ -324,7 +324,7 @@ escola** no navegador e clique em Conquistas lá.
 
 Depois que vocês são amigos:
 
-**Quem vai abrir:** no painel do jogo, à direita, clique em **Desafio em
+**Quem vai abrir:** clique na capa do jogo e, na página dele, em **Desafio em
 rede** → **Eu abro a partida** → **Começar**. Você é o jogador 1. Aparece a
 janela **Esperando o jogador 2**: o jogo só abre quando o amigo entrar, e aí
 abre nos dois computadores ao mesmo tempo. Não quer esperar? **Começar sem
@@ -671,7 +671,7 @@ que funciona bem até em Wi-Fi fraco — são poucos bytes por quadro.
 **No computador de quem vai abrir:**
 
 1. Ache o jogo na lista.
-2. No painel do jogo, à direita, clique em **Desafio em rede**.
+2. Clique na capa do jogo e, na página dele, em **Desafio em rede**.
 3. Escolha **Eu abro a partida**.
 4. **Começar**. Aparece **Esperando o jogador 2**, e o jogo abre quando o
    amigo entrar (ou em **Começar sem esperar**). A partida fica anunciada

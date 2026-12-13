@@ -1405,6 +1405,8 @@ def config_padrao():
         "tema": "claro",
         "favoritos": [],
         "recentes": [],
+        # A biblioteca em lista compacta, em vez da grade de capas (12/12/2026).
+        "jogos_em_lista": False,
         "travar_teclas": False,
         # Continuar de onde parou (servidor\continuar.py, 10/11/2026): ligado de fabrica so no celular (o aparelho e'
         # do aluno); no computador da escola, dividido entre turmas, o aluno da tarde abriria no ponto do da manha.
@@ -1603,6 +1605,7 @@ def ler_config_do_disco():
         if isinstance(guardado, list):
             config[chave] = [str(x)[:300] for x in guardado][:limite]
     config["travar_teclas"] = bool(salvo.get("travar_teclas"))
+    config["jogos_em_lista"] = salvo.get("jogos_em_lista") is True
     if "continuar_de_onde_parou" in salvo:
         config["continuar_de_onde_parou"] = bool(salvo.get("continuar_de_onde_parou"))
     if isinstance(salvo.get("pastas_de_procura"), list):
@@ -2778,6 +2781,15 @@ CONQUISTAS = [
     ("primeiro_lugar", "Primeiro lugar",
      "Tem o melhor recorde de algum jogo"),
 ]
+
+
+def quanto_jogou(apelido, jogo_id):
+    """Quantas vezes, quantos segundos e quando foi a ultima vez que este aluno jogou este jogo (a pagina do jogo)."""
+    with banco() as conexao:
+        vezes, segundos, ultima = conexao.execute(
+            "SELECT COUNT(*), COALESCE(SUM(segundos), 0), MAX(inicio) FROM sessao "
+            "WHERE encerrada = 1 AND apelido = ? AND jogo_id = ?", (apelido, jogo_id)).fetchone()
+    return {"vezes": vezes, "segundos": segundos, "ultima": ultima or ""}
 
 
 def montar_conquistas():
@@ -6565,6 +6577,7 @@ class Manipulador(BaseHTTPRequestHandler):
                 "estados": cheats.listar_estados(jogo, nucleo_das_pastas(jogo)),
                 "tem_save": cheats.tem_save(jogo, nucleo_das_pastas(jogo)),
                 "cheats": cheats.ler_cheats(jogo, nucleo_das_pastas(jogo)),
+                "jogado": quanto_jogou(carregar_config().get("apelido") or "", jogo["id"]),
             })
 
         return self.erro("Rota não encontrada.", 404)
@@ -8326,6 +8339,8 @@ class Manipulador(BaseHTTPRequestHandler):
                 config["repasse_proprio"] = texto
             if dados.get("tema") in ("claro", "escuro"):
                 config["tema"] = dados["tema"]
+            if isinstance(dados.get("jogos_em_lista"), bool):
+                config["jogos_em_lista"] = dados["jogos_em_lista"]
 
             # Favoritar e desfavoritar num pedido so: a tela manda o id e o
             # servidor inverte. Evita a tela e o servidor discordarem sobre

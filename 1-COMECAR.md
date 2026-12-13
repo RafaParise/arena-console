@@ -611,11 +611,11 @@ saves do Windows. Precisa do Android 7 ou mais novo.
      memória do aparelho e o que está no cartão, só lê (não copia nem apaga
      nada) e, se você tirar o cartão, os jogos dele somem da lista até você
      encaixá-lo de novo.
-5. **O painel do jogo.** Toque no **nome** do jogo para jogar na hora. Toque
-   na **capa** (ou na alça **‹ Jogo**, na borda direita) para abrir o painel
-   do jogo, o mesmo do computador: **Jogar agora**, **Desafio em rede**,
-   **Saves e cheats**, a capa e o resto. Ele fecha no **Fechar**, no botão
-   voltar ou tocando fora dele.
+5. **A página do jogo.** Toque no **nome** do jogo para jogar na hora. Toque
+   na **capa** (ou na alça **‹ Jogo**, na borda direita) para abrir a página
+   do jogo, a mesma do computador: **Jogar agora**, **Desafio em rede**,
+   **Saves e cheats**, o tempo jogado, a ficha do console e a capa. Ela fecha no **Fechar**, no botão
+   voltar ou tocando fora dela.
    **Jogar.** Sem controle, o jogo mostra um controle desenhado na tela;
    com um controle ligado (pelo cabo OTG ou por Bluetooth), ele some. Para
    sair do jogo, o botão **voltar** do aparelho abre o menu do RetroArch:

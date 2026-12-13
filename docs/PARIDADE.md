@@ -111,7 +111,9 @@ toda rota `/api/...` (120) e toda aba existe onde o servidor roda; o que muda é
     **Levar para o cartão** (Ajustes → Máquina), que já existia; a aba explica isso.
   - **Navegador:** não (sem servidor; o botão fica escondido).
 - **Barra do jogo retrátil e topo compacto, 13/11/2026:** a mesma tela em todas as versões. Na tela estreita (celular,
-  tablet, janela pela metade), o painel do jogo entra pela direita; na larga, fica sempre à vista.
+  tablet, janela pela metade), o painel do jogo entra pela direita; na larga, é a página do jogo, que cobre a lista (12/12/2026).
+- **Página do jogo, ficha do console, lista ou grade e números da abertura, 12/12/2026:** a mesma tela em todas as
+  versões. No navegador (Chromebook) falta só o tempo jogado: ele não guarda as sessões.
 - **Recomps ajustados por máquina, 13/11/2026** (`docs\RECOMPS-DESEMPENHO.md`): Windows e Linux, onde os recomps
   rodam. Vale para o RT64 (Zelda 64, Mario Kart 64, Banjo), o UnleashedRecomp (recusado sem AVX) e o libultraship
   (Ship of Harkinian, 2 Ship 2 Harkinian, Starship).

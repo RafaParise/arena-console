@@ -1020,6 +1020,7 @@ window.ArenaRotas = (function () {
       c.recentes = dados.recentes.filter(function (r) { return typeof r === "string"; }).map(function (r) { return r.slice(0, 300); }).slice(0, 20);
     }
     if ("modo_modesto" in dados) c.modo_modesto = !!dados.modo_modesto;
+    if ("jogos_em_lista" in dados) c.jogos_em_lista = dados.jogos_em_lista === true;
     await guardarConfig();
     return { ok: true, config: copia(c), efetivas: { video_driver: E.maquina.driver_video + " (navegador)" }, rede_aplicada: false };
   }
