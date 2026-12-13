@@ -62,6 +62,10 @@ do Atlas para dentro do ARENA em Rust, e não começar pelo código dele.
 | D8 | Nome "Atlas Games" | ARENA | Manter ARENA, com o crédito do aluno |
 | D9 | Sem licença no repositório | GPL-3.0 | Para copiar código dele, o aluno precisa pôr a GPL-3.0 no Atlas. Ideia não depende disso |
 
+**Decisão do Rafael (12/12/2026):** D1, por grupos de rotas; **D2, Axum e tokio, como o aluno** (sem o Tauri); D3 e D4,
+manter a tela e levar as quatro ideias (ficha do console, lista ou grade, página do jogo, números na abertura). D5 a D8
+seguem a recomendação.
+
 ## O que esperar do Rust completo
 
 Não é velocidade: o que se sentia (a abertura) já saiu do Python, e uma rota custa milissegundos
@@ -73,8 +77,8 @@ comportamento. Por isso, por grupos, cada um com os testes de hoje valendo para 
 
 | Etapa | O que entra |
 |---|---|
-| R4 | Partes do projeto, erros com nome, JSON, configuração, gravação atômica e o conferidor que compara a resposta do Rust com a do Python |
-| R5 | Banco: favoritos, recordes, sessões, ranking |
+| R4 (feita) | Partes do projeto, Axum, erros com nome, JSON, configuração e gravação atômica |
+| R5 | Banco: favoritos, recordes, sessões, ranking; e o conferidor que compara a resposta do Rust com a do Python |
 | R6 | Indexador, identificador, capas, BIOS, arrumar (só leitura primeiro) |
 | R7 | Hardware, gráficos e a linha de comando do RetroArch, comparada texto a texto com a do Python |
 | R8 | Abrir e acompanhar o jogo, emuladores de fora, controles, prioridade |

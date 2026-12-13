@@ -1,17 +1,44 @@
+# O servidor nativo do ARENA, em partes (12/12/2026, etapa R4 de docs/MIGRACAO-RUST.md). A divisao em partes e o
+# Axum vieram do Atlas Games, do aluno DOOK3DS (docs/replica/atlas/recon.md).
+#   partes/nucleo   o que nao depende da rede: erros com nome, configuracao, gravacao atomica, sistema
+#   partes/web      as rotas (Axum), o repasse ao Python, os avisos e as capas
+#   src/main.rs     o programa: junta as partes, abre a porta e o Python
+[workspace]
+members = ["partes/nucleo", "partes/web"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+# Todo pacote de fora se escolhe aqui, com so os recursos que o ARENA usa. O Cargo.lock trava a versao exata.
+[workspace.dependencies]
+arena-nucleo = { path = "partes/nucleo" }
+arena-web = { path = "partes/web" }
+tokio = { version = "1.54", features = ["rt-multi-thread", "net", "time", "sync", "macros"] }
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
+hyper = { version = "1.13", features = ["http1", "server", "client"] }
+hyper-util = { version = "0.1.22", features = ["tokio"] }
+tower = { version = "0.5.3", features = ["util"] }
+futures-util = { version = "0.3.34", default-features = false }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+
 [package]
 name = "arena-nativo"
-version = "0.1.0"
-edition = "2021"
 description = "O servidor nativo do ARENA: vai na frente do servidor em Python (docs/MIGRACAO-RUST.md)"
-license = "MIT"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
 
-# So a biblioteca padrao do Rust: compila sem internet, sem nenhuma dependencia de fora, e cada linha esta aqui
-# para quem quiser ler (o codigo do ARENA tambem e' material de aula).
 [dependencies]
+arena-nucleo.workspace = true
+arena-web.workspace = true
+tokio.workspace = true
 
+# Sem "panic = abort": um erro numa rota derruba so aquele pedido, nunca o servidor inteiro.
 [profile.release]
 opt-level = 3
 lto = true
 codegen-units = 1
 strip = true
-panic = "abort"

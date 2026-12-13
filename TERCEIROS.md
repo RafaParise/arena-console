@@ -18,6 +18,7 @@ por voluntários para qualquer um copiar.
 | Programa | Licença | Código-fonte | Pasta |
 |---|---|---|---|
 | Python 3.13 (versão embutida) | PSF License | <https://www.python.org/downloads/source/> | `servidor\python` |
+| Pacotes do Rust dentro do servidor nativo (Axum, tokio, hyper, serde_json e os que eles pedem) | MIT, Apache-2.0, BSD-3-Clause, Unicode-3.0 (os textos vão em `servidor\arena-nativo-licencas.txt`) | <https://crates.io>, nas versões do `nativo\Cargo.lock` | `servidor\arena-nativo*` |
 | RetroArch | GPL-3.0 | <https://github.com/libretro/RetroArch> | `retroarch` |
 | Recursos do RetroArch (menu, sons) | CC BY 4.0 | <https://github.com/libretro/retroarch-assets> | `retroarch\assets` |
 | Filtros de tela do RetroArch (slang-shaders) | licença de cada filtro, no cabeçalho do arquivo | <https://github.com/libretro/slang-shaders> | `retroarch\shaders` |

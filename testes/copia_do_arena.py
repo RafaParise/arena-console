@@ -24,6 +24,10 @@ import urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
+WINDOWS = os.name == "nt"
+# O Python do pacote: o do Windows ou o do Linux (12/12/2026: os testes com copia passaram a rodar nos dois).
+PYTHON = os.path.join(RAIZ, "servidor", "python", "python.exe") if WINDOWS else \
+    os.path.join(RAIZ, "servidor", "python-linux", "bin", "python3.13")
 
 
 def _porta_da_copia(preferida=8787):
@@ -82,7 +86,7 @@ def montar(destino, nucleos, jogos, sistema=(), java=False):
     pastas]})."""
     for pasta in ("servidor", "launcher"):
         shutil.copytree(os.path.join(RAIZ, pasta), os.path.join(destino, pasta),
-                        ignore=shutil.ignore_patterns("__pycache__", "tests", "python"))
+                        ignore=shutil.ignore_patterns("__pycache__", "tests", "python", "python-linux*"))
     # Sem o catalogo de recomps (12/11/2026): o jogo que tem versao para PC (o GoldenEye) faria o Jogar perguntar
     # o jeito de abrir, e os testes daqui abrem pelo RetroArch. O recomp tem os testes dele (test_recomps.py).
     catalogo_recomps = os.path.join(destino, "servidor", "recomps.json")
@@ -128,7 +132,7 @@ def subir_servidor(copia, registro):
     Se ele fechar sozinho ao abrir (a porta tomada, por exemplo), avisa na
     hora em vez de esperar o minuto inteiro."""
     with open(registro, "w", encoding="utf-8") as saida:
-        processo = subprocess.Popen([os.path.join(RAIZ, "servidor", "python", "python.exe"),
+        processo = subprocess.Popen([PYTHON,
                                      os.path.join(copia, "servidor", "arena.py")], cwd=copia,
                                     env=dict(os.environ, ARENA_SEM_JANELA="1", PYTHONIOENCODING="utf-8",
                                              ARENA_PORTA=str(PORTA), ARENA_SEM_LOJAS="1"),
@@ -158,11 +162,39 @@ def responde():
 
 def processos(nome, pasta):
     """Os PIDs dos processos 'nome' cujo programa esta dentro de 'pasta'."""
+    if not WINDOWS:
+        return [pid for pid, programa, _ in processos_do_linux()
+                if programa.startswith(pasta + os.sep) and os.path.basename(programa).startswith(nome)]
     comando = ("Get-Process %s -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '%s*' } "
                "| ForEach-Object { $_.Id }" % (nome, pasta.replace("'", "''")))
     saida = subprocess.run(["powershell", "-NoProfile", "-Command", comando],
                            capture_output=True, text=True).stdout
     return [int(p) for p in saida.split()]
+
+
+def processos_do_linux():
+    """(pid, programa, comando) de cada processo deste usuario, lido do /proc."""
+    achados = []
+    for pid in filter(str.isdigit, os.listdir("/proc")):
+        try:
+            programa = os.readlink("/proc/%s/exe" % pid)
+            with open("/proc/%s/cmdline" % pid, "rb") as arquivo:
+                comando = os.fsdecode(arquivo.read()).split("\0")
+        except OSError:
+            continue        # fechou agora, ou e' de outro usuario
+        achados.append((int(pid), programa, comando))
+    return achados
+
+
+def derrubar_pid(pid):
+    """Fecha um processo a forca."""
+    if WINDOWS:
+        subprocess.run(["taskkill", "/F", "/PID", str(pid)], capture_output=True)
+        return
+    try:
+        os.kill(pid, 9)
+    except OSError:
+        pass                # ja tinha fechado
 
 
 def esperar(condicao, limite):
@@ -208,13 +240,17 @@ def derrubar(copia):
     presa no Temp (25 deles numa noite). Agora o servidor sai pelo comando: o arena.py DESTA copia."""
     for nome in ("retroarch", "javaw"):
         for pid in processos(nome, copia):
-            subprocess.run(["taskkill", "/F", "/PID", str(pid)], capture_output=True)
+            derrubar_pid(pid)
     for pid in servidores_da_copia(copia):
-        subprocess.run(["taskkill", "/F", "/PID", str(pid)], capture_output=True)
+        derrubar_pid(pid)
 
 
 def servidores_da_copia(copia):
     """Os PIDs dos Python que rodam o servidor\\arena.py desta copia."""
+    if not WINDOWS:
+        roteiro = os.path.join(copia, "servidor", "arena.py")
+        return [pid for pid, programa, comando in processos_do_linux()
+                if roteiro in comando and os.path.basename(programa).startswith("python")]
     alvo = os.path.join(copia, "servidor", "arena.py").replace("'", "''")
     comando = ("Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | "
                "Where-Object { $_.CommandLine -and $_.CommandLine.Contains('%s') } | "

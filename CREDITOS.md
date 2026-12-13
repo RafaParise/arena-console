@@ -55,6 +55,13 @@ O DOOK3DS também mostrou ao professor programas que ele não conhecia, e o prof
 | A ideia de juntar o melhor do Lossless e do MFG dentro do ARENA | O **Mais quadros unificado** (o ARENA sabe qual dos dois rende mais em cada placa e nunca abre os dois) e os **quadros de verdade**: o patch "60 FPS" que o próprio PCSX2 traz (627 jogos), no computador e no celular (`servidor\quadros_ps2.py`), e os códigos de 60 do Dolphin para o GameCube e o Wii (`servidor\quadros_dolphin.py`), antes de qualquer programa de fora |
 | A ideia de trocar a parte web por **Rust**, para o ARENA ficar mais leve | A medida de onde está o peso: o servidor em Python usa 42 MB, a janela do navegador 629 MB. Virou a **janela leve** (perfil só do ARENA no navegador: 238 MB) e o **descanso do fundo animado**. A decisão sobre o Rust, com os números, está em `docs/replica/architecture.md` |
 
+### O Atlas Games (dezembro de 2026)
+
+O DOOK3DS fez o [**Atlas Games**](https://github.com/DOOK3DS/atlas-games), uma versão em Rust inspirada no ARENA, e mandou
+ao professor. Dele vieram, reescritas para o ARENA: o projeto em partes, os erros com nome, o Axum com o tokio no servidor
+nativo (etapa R4) e as ideias da ficha do console, da lista ou grade, da página do jogo e dos números na abertura. A
+comparação dos dois está em `docs/replica/atlas/recon.md`.
+
 ## O aluno HugoVHK: o teste dos saves do PS2 (03/11/2026)
 
 O aluno da conta **[HugoVHK](https://github.com/HugoVHK)** testou o ARENA em

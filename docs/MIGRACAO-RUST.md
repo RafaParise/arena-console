@@ -25,8 +25,9 @@ ARENA.bat / ARENA.sh / app do Android
   segredo daquela abertura. O nativo apaga os dois cabeçalhos que vierem de fora antes de repassar.
 - **Sem o executável, ou depois de uma queda do nativo, o ARENA abre só com o Python**, como era antes
   (`ARENA_SEM_NATIVO=1` no `ARENA.bat`, `NATIVO=""` no `ARENA.sh`, `quedas == 0` no `ArenaServico.java`).
-- Código: `nativo\src\main.rs` (abertura, repasse, avisos), `http.rs` (ler e responder HTTP/1.1), `sistema.rs`
-  (Ctrl+C, morrer junto com o pai no Linux), `capas.rs` (etapa R2). Só a biblioteca padrão do Rust, sem pacote de fora.
+- Código, desde a R4: `nativo\src\main.rs` (o programa), `nativo\partes\nucleo` (erros com nome, configuração, gravação
+  atômica, sistema) e `nativo\partes\web` (Axum: `rotas.rs` é o mapa, `confianca.rs` diz quem pode, `repasse.rs` fala com
+  o Python, `avisos.rs`, `capas.rs`, `escuta.rs`).
 
 ## As etapas
 
@@ -55,7 +56,35 @@ ARENA.bat / ARENA.sh / app do Android
 - Por que não a WebSocket do `controle_remoto.py`: o aviso só vai num sentido, o navegador reconecta sozinho o
   `EventSource`, e no nativo a conexão parada não prende uma thread do Python.
 
-## Vale reescrever tudo em Rust? (a resposta, com os números)
+| **R4** (12/12/2026) | A base do Rust completo: projeto em partes, Axum e tokio, erros com nome, JSON de verdade na configuração. O comportamento é o mesmo | Linux: porta em 1 a 3 ms e lista guardada em 5 a 11 ms (antes, 12 ms). Memória 0,65 → 1,6 MB; executável do Windows 500 KB → 1,4 MB |
+
+## O Rust completo (decisões do Rafael, 12/12/2026)
+
+Depois da análise do Atlas Games, do aluno DOOK3DS (`docs\replica\atlas\recon.md`), o Rafael decidiu:
+
+1. **O Python sai por grupos de rotas.** Cada grupo passa para o Rust e é comparado com a resposta do Python; o Python
+   só sai do pacote quando a última rota passar nos mesmos testes. O ARENA funciona o tempo todo.
+2. **Axum e tokio**, como no Atlas. Todo pacote novo se escolhe no `nativo\Cargo.toml`, com só os recursos usados e a
+   versão travada no `Cargo.lock`. São 44 pacotes, todos com licença compatível com a GPL-3.0.
+3. **A tela continua** em HTML e JavaScript, igual em todos os aparelhos, e ganha quatro ideias do Atlas: ficha do console,
+   lista ou grade, página do jogo e números na abertura.
+
+| Etapa | O que entra |
+|---|---|
+| R5 | Banco: favoritos, recordes, sessões, ranking; e o conferidor que compara as respostas do Rust e do Python |
+| R6 | Indexador, identificador, capas, BIOS, arrumar (só leitura primeiro) |
+| R7 | Hardware, gráficos e a linha de comando do RetroArch, comparada texto a texto com a do Python |
+| R8 | Abrir e acompanhar o jogo, emuladores de fora, controles, prioridade |
+| R9 | Amigos, partidas, repasse, celular como controle |
+| R10 | Downloads, recomps, equipamentos, Android; o Python sai do pacote |
+
+**A regra que não muda em nenhuma etapa:** o nativo só responde sozinho a pedido local confiável; rota aberta à rede só a
+de `ROTAS_REDE_EXTERNA`; sem CORS.
+
+## Vale reescrever tudo em Rust? (a resposta de 14/11/2026, com os números)
+
+> Esta resposta é sobre **velocidade** e continua valendo: o Rust completo não deixa o ARENA visivelmente mais rápido. O
+> Rafael decidiu por ele em 12/12/2026 por outro motivo: um executável só, menos memória e um pacote menor.
 
 **Não as ~121 rotas que sobram.** O que o aluno sentia era a abertura, e ela já saiu do Python:
 
@@ -79,6 +108,9 @@ resolva. Até agora não apareceu nenhum.
   `servidor\arena-nativo-linux-aarch64`. O `ferramentas\montar_android.py` põe o de ARM64 no APK como
   `lib\arm64-v8a\libarenanativo.so`. O aluno nunca compila.
 - `testes\teste_nativo.py`: ponta a ponta numa cópia do ARENA (tempos, segurança, capas, avisos, o Python fechando).
+  Desde a R4 roda também no Linux (`servidor/python-linux/bin/python3.13 testes/teste_nativo.py`).
+- `testes\teste_nativo_resistencia.py`: maus tratos (pedido malformado, conexão calada, ouvintes demais, corpo grande,
+  troca da rede), com um Python de mentira atrás.
 - `testes\medir_nativo.py`: o custo de cada rota, direto no Python e pelo nativo.
 - `ferramentas\conferir_servidor.py`: confere um ARENA que já está rodando (só lê).
 - `ferramentas\medir_abertura_no_celular.py`: mede a abertura no celular pelo cabo e confere o nativo no aparelho.

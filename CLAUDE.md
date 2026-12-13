@@ -39,7 +39,7 @@ professor da rede estadual de SP.
 | Restrição | O que isso obriga |
 |---|---|
 | Sem `pip install` | No Python, só a biblioteca padrão; o Windows é alcançado por `ctypes` |
-| Rust (14/11/2026) | O servidor nativo (`nativo\`) vai na frente e o Python atrás, como reserva: sem o executável, o ARENA abre como antes. Compila no PC (`ferramentas\compilar_nativo.py`); o aluno nunca compila. Comentários em português, como no Python |
+| Rust (14/11/2026) | O servidor nativo (`nativo\`) vai na frente e o Python atrás, como reserva: sem o executável, o ARENA abre como antes. Compila no PC (`ferramentas\compilar_nativo.py`); o aluno nunca compila. Comentários em português, como no Python. Desde 12/12/2026: Axum e tokio, e o Python sai **por grupos de rotas** (etapas R5 a R10), só quando o grupo passar nos mesmos testes |
 | Sem administrador | Nada de driver, serviço, regra de firewall ou gravação no registro. **Exceções** (pedido do Rafael, 13/11/2026): os botões opcionais **Equipamentos → Instalar o WSL** (Windows) e **Instalar o Waydroid** (Linux), que avisam antes e deixam o próprio sistema pedir a permissão (UAC, pkexec) |
 | Pen drive | Caminho sempre relativo. Caminho absoluto vazando é bug de portabilidade |
 | Offline | Internet é bônus, e sem ela tudo degrada com uma mensagem clara |

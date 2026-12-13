@@ -8,7 +8,8 @@ Confere, de ponta a ponta, com o servidor de verdade:
   4. o Python fechando: o nativo fecha junto, com o mesmo codigo.
 Nada do ARENA de verdade e' tocado (a copia vive no Temp e usa outra porta).
 
-Uso:  servidor\python\python.exe testes\teste_nativo.py [caminho do arena-nativo.exe]
+Uso:  servidor\python\python.exe testes\teste_nativo.py [caminho do arena-nativo]
+(no Linux: servidor/python-linux/bin/python3.13 testes/teste_nativo.py)
 """
 import base64
 import http.client
@@ -27,8 +28,10 @@ sys.path.insert(0, AQUI)
 import copia_do_arena as copia  # noqa: E402
 import limpeza  # noqa: E402
 
-PYTHON = os.path.join(RAIZ, "servidor", "python", "python.exe")
-NATIVO_PADRAO = os.path.join(RAIZ, "nativo", "target", "x86_64-pc-windows-gnullvm", "release", "arena-nativo.exe")
+PYTHON = copia.PYTHON
+NATIVO_PADRAO = os.path.join(RAIZ, "nativo", "target", *(
+    ("x86_64-pc-windows-gnullvm", "release", "arena-nativo.exe") if copia.WINDOWS else
+    ("x86_64-unknown-linux-musl", "release", "arena-nativo")))
 
 
 def pedir(porta, metodo, rota, cabecalhos=None, corpo=None, espera=30):
@@ -110,7 +113,7 @@ def principal():
         # O nativo DENTRO da copia (servidor/), como no pacote: ele acha a pasta do ARENA pelo proprio lugar, e assim
         # nada do teste vai para o dados/ do ARENA de verdade.
         dentro = os.path.join(pasta, "servidor", os.path.basename(nativo))
-        shutil.copyfile(nativo, dentro)
+        shutil.copy(nativo, dentro)         # com a permissao de rodar (Linux)
         nativo = dentro
         registro = os.path.join(trabalho, "servidor.txt")
 
@@ -300,7 +303,7 @@ def conferir_capas(porta, pasta):
 def conferir_saida(processo, pasta):
     """Fecha o Python a forca: o nativo tem que fechar junto (e o ARENA.bat decide se reabre)."""
     for pid in copia.servidores_da_copia(pasta):
-        subprocess.run(["taskkill", "/F", "/PID", str(pid)], capture_output=True)
+        copia.derrubar_pid(pid)
     try:
         codigo = processo.wait(15)
     except subprocess.TimeoutExpired:

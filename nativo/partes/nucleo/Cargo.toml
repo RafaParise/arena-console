@@ -1,0 +1,10 @@
+[package]
+name = "arena-nucleo"
+description = "O que o ARENA usa em toda parte e nao depende da rede"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+thiserror.workspace = true

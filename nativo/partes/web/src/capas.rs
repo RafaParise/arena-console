@@ -220,7 +220,7 @@ mod testes {
 
     #[test]
     fn so_caminho_simples_dentro_das_pastas() {
-        let raiz = std::env::temp_dir().join(format!("arena_capas_{}", crate::sistema::sorteio()));
+        let raiz = std::env::temp_dir().join(format!("arena_capas_{}", arena_nucleo::sistema::sorteio()));
         std::fs::create_dir_all(raiz.join("jogos").join("snes").join("capas")).unwrap();
         std::fs::create_dir_all(raiz.join("dados")).unwrap();
         std::fs::write(raiz.join("jogos").join("snes").join("capas").join("Mario.png"), b"png").unwrap();
@@ -239,7 +239,7 @@ mod testes {
 
     #[test]
     fn miniatura_guardada_pelo_mesmo_nome_do_python() {
-        let raiz = std::env::temp_dir().join(format!("arena_mini_{}", crate::sistema::sorteio()));
+        let raiz = std::env::temp_dir().join(format!("arena_mini_{}", arena_nucleo::sistema::sorteio()));
         let pasta = raiz.join("jogos").join("snes");
         std::fs::create_dir_all(&pasta).unwrap();
         std::fs::create_dir_all(raiz.join("dados").join("miniaturas")).unwrap();

@@ -1,0 +1,16 @@
+[package]
+name = "arena-web"
+description = "As rotas do ARENA em Axum, com o servidor em Python atras"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+arena-nucleo.workspace = true
+tokio.workspace = true
+axum.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+tower.workspace = true
+futures-util.workspace = true
+serde_json.workspace = true

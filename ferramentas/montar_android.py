@@ -109,7 +109,7 @@ FORA_DO_APK = [os.path.join("assets", "database"), os.path.join("assets", "shade
 FORA_DA_TELA = ["nucleos", "*.wasm.js", "__pycache__"]
 # O servidor que vai no APK: o mesmo do pacote, sem os testes e sem o Python
 # do Windows e o do Linux (o do Android vem pelo python_android).
-FORA_DO_SERVIDOR = ["tests", "python", "python-linux", "python-linux-aarch64", "arena-nativo*", "__pycache__", "*.pyc", "*.pyo",
+FORA_DO_SERVIDOR = ["tests", "python", "python-linux", "python-linux-aarch64", "arena-nativo.exe", "arena-nativo-linux-*", "__pycache__", "*.pyc", "*.pyo",
                     "*.log", "*.tmp", "achar_python.sh"]
 # Da raiz do ARENA: os guias, a licenca e os creditos (o servidor mostra os guias).
 DA_RAIZ_NO_APK = ["LEIA-ME.md", "1-COMECAR.md", "2-JOGOS.md", "3-IMAGEM-SOM-CONTROLE.md", "4-SAVES.md",

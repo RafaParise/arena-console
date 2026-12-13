@@ -9,7 +9,7 @@ O essencial, que nunca muda:
 
 - Tudo em português do Brasil: respostas, código comentado, textos da tela,
   guias e mensagens de commit.
-- Python puro (só a biblioteca padrão), sem `pip install`, sem senha de
+- Python puro (só a biblioteca padrão; o Rust de `nativo\` usa Axum e tokio, `docs/MIGRACAO-RUST.md`), sem `pip install`, sem senha de
   administrador, caminhos relativos (o ARENA roda de pen drive) e tudo
   funcionando sem internet.
 - A régua de desempenho é o notebook mais fraco da escola (Celeron N5100,

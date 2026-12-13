@@ -167,3 +167,4 @@ ferramentas/prova_rust/target/
 nativo/target/
 servidor/arena-nativo.exe
 servidor/arena-nativo-linux-*
+servidor/arena-nativo-licencas.txt
