@@ -204,6 +204,14 @@ def discos_de_fliperama_zipados(pasta_atual, arquivos):
     return achados
 
 
+def _tem_o_romset_ao_lado(nome_zip, discos_zipados, arquivos):
+    """O zip so de .chd (kinst-chd.zip) some da lista so quando o romset dele (kinst.zip) esta na mesma pasta: o
+    aviso para descompactar vai no romset. Sozinho (um jogo de PlayStation num zip com 'chd' no nome), ele fica na
+    lista como qualquer zip, em vez de sumir sem aviso (suspeita 4 da R6, 15/12/2026)."""
+    presentes = {a.lower() for a in arquivos}
+    return any(zipado == nome_zip and (romset + ".zip") in presentes for romset, zipado in discos_zipados.items())
+
+
 def parece_neo_geo(nomes):
     """Os arquivos de um cartucho de Neo Geo: programa (p1), som (m1) e
     grafico (c1). Vale para o romset do MAME (265-p1.p1) e para copia feita
@@ -1103,8 +1111,9 @@ def varrer_pasta(caminho_pasta, origem, por_extensao, por_id, manuais=None,
                 continue
             if nome_arquivo.lower() in trilhas:
                 continue   # trilha de um .cue/.gdi desta pasta
-            if nome_arquivo in discos_zipados.values():
-                continue   # disco de fliperama dentro de zip: vira aviso
+            if nome_arquivo in discos_zipados.values() and _tem_o_romset_ao_lado(nome_arquivo, discos_zipados,
+                                                                                  arquivos):
+                continue   # disco de fliperama dentro de zip, ao lado do romset: vira aviso no romset
             if repetido_em_outro_formato(nome_arquivo, arquivos_por_base):
                 continue
 
