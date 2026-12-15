@@ -978,14 +978,32 @@ def plataforma_pelo_nome(texto, por_id, candidatos):
 
     Compara apelido por apelido, do mais longo para o mais curto, para
     'playstation 2' vencer 'playstation' quando os dois servem.
+
+    Apelido de 1 ou 2 letras ('ng', 'ss', 'gb') so vale como palavra solta: dentro de outra palavra ele aparece
+    por acaso ('Fighting' tem 'ng', 'Missao' tem 'ss') e escolhia o console errado (suspeita 1 da R6, 15/12/2026).
     """
     texto = texto.lower()
     melhor, tamanho = None, 0
     for identificador in candidatos:
         for apelido in por_id[identificador].get("apelidos", [identificador]):
-            if apelido in texto and len(apelido) > tamanho:
+            if len(apelido) > tamanho and _apelido_no_texto(apelido, texto):
                 melhor, tamanho = identificador, len(apelido)
     return melhor
+
+
+def _apelido_no_texto(apelido, texto):
+    """O apelido esta no texto? Os curtos (ate 2 letras) so contam com letra nenhuma colada antes ou depois."""
+    if len(apelido) > 2:
+        return apelido in texto
+    inicio = texto.find(apelido)
+    while inicio >= 0:
+        fim = inicio + len(apelido)
+        antes = texto[inicio - 1] if inicio > 0 else " "
+        depois = texto[fim] if fim < len(texto) else " "
+        if not antes.isalpha() and not depois.isalpha():
+            return True
+        inicio = texto.find(apelido, inicio + 1)
+    return False
 
 
 SEM_PASTA = "indefinido"
