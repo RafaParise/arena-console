@@ -7,6 +7,7 @@
 //!   - com "mini=280" ou "mini=480", a miniatura guardada em dados/miniaturas, se ja existir (o nome dela e' o
 //!     SHA-1 de "caminho|tamanho|data|largura", como no Python); senao, a capa cheia (a tela faz a miniatura e o
 //!     Python a guarda: o POST /api/capa/miniatura continua no Python).
+//!
 //! Qualquer pedido fora do caminho simples (nome estranho, "..", arquivo que nao existe) volta como None: o nativo
 //! repassa ao Python, que responde o erro de sempre. O nativo so e' mais rigido que o Python, nunca mais solto.
 
