@@ -633,7 +633,8 @@ def assinatura_das_pastas():
     if mapa:
         partes.append("mapa|%s" % mapa)
     texto = "\n".join(sorted(partes))
-    return hashlib.md5(texto.encode("utf-8")).hexdigest()
+    # surrogateescape: nome de pasta que nao e' UTF-8 (pen drive gravado em outro sistema) so entra no resumo
+    return hashlib.md5(texto.encode("utf-8", "surrogateescape")).hexdigest()
 
 
 def ler_manifesto_salvo():
@@ -1068,6 +1069,19 @@ def escolher_plataforma(candidatos, por_id, nome_pasta, marcado, tamanho_mb,
     return SEM_PASTA, sugestao
 
 
+def nome_utf8(pasta, nome):
+    """O nome e' UTF-8 de verdade? No Linux e no Android, um pen drive gravado em outro sistema (Latin-1) traz bytes
+    que o Python guarda como 'surrogateescape'; eles nao vao ao manifesto nem ao jogadores.txt e derrubavam a lista
+    inteira (suspeita 3 da R6, 15/12/2026). O nome assim fica de fora, com um aviso no registro, e o resto sai."""
+    try:
+        nome.encode("utf-8")
+        return True
+    except UnicodeEncodeError:
+        print("[ARENA] Nome que nao e' UTF-8 ficou fora da lista (renomeie no computador): %s"
+              % os.path.join(pasta, nome).encode("utf-8", "replace").decode("utf-8"))
+        return False
+
+
 def varrer_pasta(caminho_pasta, origem, por_extensao, por_id, manuais=None,
                  regras=None):
     """Percorre uma pasta e devolve a lista de jogos encontrados.
@@ -1083,8 +1097,8 @@ def varrer_pasta(caminho_pasta, origem, por_extensao, por_id, manuais=None,
 
     for pasta_atual, subpastas, arquivos in os.walk(caminho_pasta):
         # A lixeira e as pastas ocultas do sistema ficam de fora (o os.walk nao entra nas que saem desta lista).
-        subpastas[:] = sorted(p for p in subpastas if not pasta_escondida(p))
-        arquivos = [a for a in arquivos if not arquivo_escondido(a)]
+        subpastas[:] = sorted(p for p in subpastas if not pasta_escondida(p) and nome_utf8(pasta_atual, p))
+        arquivos = [a for a in arquivos if not arquivo_escondido(a) and nome_utf8(pasta_atual, a)]
         # O caminho inteiro conta, nao so a ultima pasta: quem organiza em
         # 'Sony\PlayStation 2\Corrida' tambem e atendido.
         caminho_relativo_pasta = os.path.relpath(pasta_atual, caminho_pasta)
