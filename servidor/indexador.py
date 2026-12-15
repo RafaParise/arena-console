@@ -968,7 +968,8 @@ def ler_marcacao(pasta, por_id):
     """
     try:
         caminho = os.path.join(pasta, ARQUIVO_MARCACAO)
-        with open(caminho, "r", encoding="utf-8", errors="replace") as arquivo:
+        # utf-8-sig: o Bloco de Notas antigo grava o BOM no comeco, e o strip() nao o tira (suspeita 5 da R6)
+        with open(caminho, "r", encoding="utf-8-sig", errors="replace") as arquivo:
             escrito = arquivo.read().strip().lower()
     except OSError:
         return None
