@@ -939,7 +939,9 @@ def ler_manuais():
     try:
         with open(ARQUIVO_MANUAIS, "r", encoding="utf-8") as arquivo:
             dados = json.load(arquivo)
-        return dados if isinstance(dados, dict) else {}
+        if not isinstance(dados, dict):
+            return {}
+        return {jogo: console for jogo, console in dados.items() if isinstance(console, str)}
     except (OSError, ValueError):
         return {}
 
@@ -1126,7 +1128,11 @@ def varrer_pasta(caminho_pasta, origem, por_extensao, por_id, manuais=None,
             # Correcao feita na tela vence tudo.
             sugestao = None
             corrigido = (manuais or {}).get(identificacao)
-            if corrigido in por_id:
+            # Correcao torta no consoles_manuais.json (lista, objeto, console que nao existe) e' ignorada: nao
+            # derruba a varredura nem marca o jogo como corrigido (suspeita 2 da R6, 15/12/2026).
+            if not isinstance(corrigido, str) or corrigido not in por_id:
+                corrigido = None
+            if corrigido:
                 id_plataforma = corrigido
                 incerto = False
             else:
