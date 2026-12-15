@@ -585,23 +585,32 @@ def conteudo_do_consoles():
 THREADS_DA_CONFERENCIA = 8
 
 
+# Arquivos que o aluno edita no lugar e que mudam a lista: o _console.txt (o console da pasta) e o gamelist.xml (nomes e
+# capas). O resto entra ou sai da pasta, e isso ja muda a data dela.
+ARQUIVOS_EDITAVEIS = {"_console.txt", "gamelist.xml"}   # "_console.txt" = ARQUIVO_MARCACAO, mais abaixo
+
+
 def _ler_pasta_conferida(pasta):
     """O que o os.walk faria com uma pasta: (a linha "pasta|data", ou None, e as subpastas que ele visitaria).
     Pasta que nao abre fica de fora com tudo o que tem dentro, e atalho para pasta (link) nao e' visitado, como
     no os.walk."""
-    subpastas = []
+    subpastas, editados = [], ""
     try:
         with os.scandir(pasta) as itens:
             for item in itens:
                 try:
                     if item.is_dir() and not item.is_symlink() and not pasta_escondida(item.name):
                         subpastas.append(item.path)
+                    elif item.name.lower() in ARQUIVOS_EDITAVEIS:
+                        # Editar no lugar (Bloco de Notas) nao muda a data da PASTA: a data do proprio arquivo entra
+                        # na linha, para a lista se refazer (suspeita 9 da R6, 15/12/2026).
+                        editados += "|%s:%d" % (item.name.lower(), item.stat().st_mtime_ns)
                 except OSError:
                     continue
     except OSError:
         return None, []
     try:
-        return "%s|%d" % (pasta, os.path.getmtime(pasta)), subpastas
+        return "%s|%d%s" % (pasta, os.path.getmtime(pasta), editados), subpastas
     except OSError:
         return None, subpastas
 
