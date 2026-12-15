@@ -99,8 +99,11 @@ def areas_do_commit(arquivos):
 def git(pasta, *argumentos, tempo=60):
     """Roda um comando do git (so leitura) na pasta e devolve o texto. Lista de argumentos, sem shell."""
     try:
+        # LC_ALL e LANGUAGE em "C": o git responde em ingles mesmo num computador em portugues, porque as mensagens
+        # de erro abaixo ("not a git repository", "no names found") sao comparadas pelo texto.
+        ambiente = dict(os.environ, LC_ALL="C", LANGUAGE="C")
         r = subprocess.run(["git", "-c", "core.quotepath=off", *argumentos], cwd=pasta, capture_output=True,
-                           text=True, encoding="utf-8", errors="replace", timeout=tempo)
+                           text=True, encoding="utf-8", errors="replace", timeout=tempo, env=ambiente)
     except FileNotFoundError:
         raise ErroDoGit("O git nao esta instalado neste computador. Instale o Git para Windows (git-scm.com, "
                         "gratuito) e rode de novo.")

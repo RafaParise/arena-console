@@ -161,5 +161,44 @@ class TesteComRepositorio(unittest.TestCase):
         self.assertIn("git clone", str(caso.exception))
 
 
+# Git que fala portugues (achado A1 do canal arena do Duet, 15/12/2026): com o git traduzido, as mensagens de erro mudam
+# ("nao e' um repositorio git", "Nenhum nome encontrado") e o script nao as reconhecia. Este "git de mentira" chama o
+# git de verdade e traduz o stderr, a menos que o ambiente peca o git em ingles (LC_ALL=C ou LANGUAGE=C).
+GIT_TRADUZIDO = r'''#!/usr/bin/env python3
+import os, subprocess, sys
+r = subprocess.run([%r] + sys.argv[1:], capture_output=True)
+erro = r.stderr.decode("utf-8", "replace")
+if os.environ.get("LC_ALL") != "C" and os.environ.get("LANGUAGE") != "C":
+    for ingles, portugues in (("not a git repository", "nao e um repositorio git"),
+                              ("No names found", "Nenhum nome encontrado"),
+                              ("No tags can describe", "Nenhuma etiqueta descreve"),
+                              ("cannot describe", "nao consegue descrever")):
+        erro = erro.replace(ingles, portugues)
+sys.stdout.buffer.write(r.stdout)
+sys.stderr.write(erro)
+sys.exit(r.returncode)
+'''
+
+
+@unittest.skipUnless(os.name == "posix", "o git de mentira e' um script com #! (no Windows o git so' se acha como .exe)")
+class TesteComGitEmPortugues(TesteComRepositorio):
+    """Os mesmos testes de TesteComRepositorio, com o git respondendo em portugues."""
+
+    def setUp(self):
+        verdadeiro = shutil.which("git")
+        if verdadeiro is None:
+            self.skipTest("o git nao esta instalado neste computador")
+        falso = tempfile.mkdtemp(prefix="arena_git_traduzido_")
+        self.addCleanup(limpeza.apagar_pasta, falso)
+        caminho = os.path.join(falso, "git")
+        with open(caminho, "w", encoding="utf-8") as arquivo:
+            arquivo.write(GIT_TRADUZIDO % verdadeiro)
+        os.chmod(caminho, 0o755)
+        antigo = os.environ.get("PATH", "")
+        os.environ["PATH"] = falso + os.pathsep + antigo
+        self.addCleanup(os.environ.__setitem__, "PATH", antigo)
+        super().setUp()
+
+
 if __name__ == "__main__":
     unittest.main()
