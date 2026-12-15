@@ -147,11 +147,22 @@ def agrupar_discos(itens, por_id):
         grupos.setdefault(chave, []).append((int(m.group("n")), item, nome))
     sai = set()
     for membros in grupos.values():
-        membros.sort(key=lambda x: x[0])
+        membros.sort(key=lambda x: (x[0], x[1]["arquivo"]))
+        # O mesmo numero duas vezes ("X (Disc 1).chd" e "X [Disc 1].chd"): fica o primeiro pelo nome, o outro sai
+        # da lista com um aviso; senao a .m3u tinha o disco 1 duas vezes (suspeita 8 da R6, 15/12/2026).
+        unicos, repetidos = [], []
+        for membro in membros:
+            (repetidos if unicos and unicos[-1][0] == membro[0] else unicos).append(membro)
+        membros = unicos
+        for _n, outro, _m in repetidos:
+            sai.add(id(outro))
         numeros = [n for n, _i, _nome in membros]
         _n, primeiro, nome = membros[0]
         titulo = limpar_titulo(nome + ".x") if nome else primeiro["titulo"]
         avisos = primeiro.setdefault("avisos", [])
+        if repetidos:
+            avisos.append({"texto": "Disco repetido na pasta: %s. Fica um só de cada número; apague ou renomeie o "
+                                    "outro." % ", ".join(os.path.basename(i["arquivo"]) for _n, i, _m in repetidos)})
         if len(membros) >= 2:
             primeiro["discos"] = [i["arquivo"] for _n, i, _m in membros]
             primeiro["titulo"] = titulo
