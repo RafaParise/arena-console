@@ -53,8 +53,11 @@ ENDERECO = "https://github.com/RafaParise/arena-console.git"
 def git(*argumentos, tempo=120):
     """Roda um comando do git nesta pasta. Devolve (codigo, texto)."""
     try:
+        # LC_ALL e LANGUAGE em "C": o git responde em ingles mesmo num computador em portugues, porque
+        # o push recusado ("rejected", "fetch first") e' reconhecido pelo texto da mensagem.
         r = subprocess.run(["git", *argumentos], cwd=RAIZ, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", timeout=tempo)
+                           encoding="utf-8", errors="replace", timeout=tempo,
+                           env=dict(os.environ, LC_ALL="C", LANGUAGE="C"))
     except subprocess.TimeoutExpired:
         return 1, "o git demorou demais (mais de %d s)" % tempo
     # rstrip, nao strip: no "status --porcelain" o espaco do comeco faz parte

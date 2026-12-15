@@ -164,5 +164,23 @@ class TestSincronizarGithub(unittest.TestCase):
         self.assertNotIn("dados/arena.db", git(self.remoto, "ls-tree", "-r", "--name-only", "auditoria"))
 
 
+class TestGitEmIngles(unittest.TestCase):
+    """Achado A3 do canal arena do Duet (15/12/2026): a mensagem do push recusado ("rejected", "non-fast-forward",
+    "fetch first") e' comparada pelo texto. Num computador em portugues o git traduz e o aviso certo nao aparecia."""
+
+    def test_o_git_roda_com_as_mensagens_em_ingles(self):
+        from unittest import mock
+        visto = {}
+
+        def falso(argumentos, **opcoes):
+            visto.update(opcoes.get("env") or {})
+            return subprocess.CompletedProcess(argumentos, 0, "", "")
+
+        with mock.patch.object(sinc.subprocess, "run", side_effect=falso):
+            sinc.git("status")
+        self.assertEqual(visto.get("LC_ALL"), "C")
+        self.assertEqual(visto.get("LANGUAGE"), "C")
+
+
 if __name__ == "__main__":
     unittest.main()
