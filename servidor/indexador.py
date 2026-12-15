@@ -391,14 +391,16 @@ def trilhas_dos_indices(pasta, arquivos):
             continue
         if extensao == ".cue":
             for achado in re.finditer(r'^\s*FILE\s+"?(.+?)"?\s+\S+\s*$', texto, re.M | re.I):
-                trilhas.add(os.path.basename(achado.group(1)).lower())
+                # a '\\' vira '/' antes do basename: FILE "D:\\Rips\\X.bin" de um .cue feito no Windows vale tambem no
+                # Linux e no Android, como no gamelist_da_pasta (suspeita 10 da R6, 15/12/2026)
+                trilhas.add(os.path.basename(achado.group(1).replace("\\", "/")).lower())
         else:
             # .gdi: "numero inicio tipo tamanho ARQUIVO deslocamento"; o nome
             # pode vir entre aspas quando tem espaco.
             for linha in texto.splitlines()[1:]:
                 achado = re.match(r'^\s*\d+\s+\d+\s+\d+\s+\d+\s+("[^"]+"|\S+)', linha)
                 if achado:
-                    trilhas.add(os.path.basename(achado.group(1).strip('"')).lower())
+                    trilhas.add(os.path.basename(achado.group(1).strip('"').replace("\\", "/")).lower())
     return trilhas
 
 
