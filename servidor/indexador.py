@@ -898,7 +898,11 @@ def gamelist_da_pasta(pasta_atual, arquivos):
                     absoluto = os.path.realpath(os.path.join(pasta_atual, imagem.replace("/", os.sep)))
                     if (os.path.normcase(absoluto).startswith(raiz_da_pasta + os.sep)
                             and absoluto.lower().endswith(CAPAS_EXTENSOES) and os.path.isfile(absoluto)):
-                        item["imagem"] = absoluto
+                        # Conferida pelo caminho real (nada sai da pasta), mas guardada pelo caminho por onde a pasta
+                        # foi achada: a pasta do cartao do Android entra em jogos\ como atalho, e pelo caminho real a
+                        # capa saia como "../cartao/...", que a tela recusa (suspeita 6 da R6, 15/12/2026).
+                        dentro = os.path.relpath(absoluto, os.path.realpath(pasta_atual))
+                        item["imagem"] = os.path.join(pasta_atual, dentro)
                 lido[_chave_do_arquivo(os.path.basename(arquivo_do_jogo.replace("\\", "/")))] = item
     except (OSError, ValueError, SyntaxError):          # ParseError herda de SyntaxError
         lido = {}
